@@ -11,7 +11,7 @@ Stufflebeam lab specifically designed for the visualization of brain-based
 networks.  The primary developer is Roan LaPlante.  You can contact him at 
 <rlaplant at nmr.mgh.harvard.edu>
 
-==Usage==
+# Usage
 
 From within the Martinos center, the easiest way to run cvu is
  /cluster/neuromind/rlaplant/mayavi/cvu/run
@@ -60,7 +60,7 @@ There is only one thing you can do in the command line that cannot also be done
 in the GUI: specify the verbosity level.  This does not affect anything except
 how much infomation is printed to stdout or stderr.
 
-===Usage Details===
+## Usage Details
 
 This section documents the design logic of how cvu chooses to represent
 much of its data.  Selecting an appropriate visualization of any type of data
@@ -73,7 +73,7 @@ As such, this section is devoted to explaining topics that are not immediately
 obvious from using the program.  Some of which are critical for using
 cvu correctly and understanding what it is doing!
 
-=====order files=====
+### ordering files
 **THIS SECTION IS IMPORTANT!**
 
 Ordering files are text files specifying the order in which labels appear in some 
@@ -141,7 +141,7 @@ types. If you would like common atlases to be supported, or need help getting yo
 to display at all, please feel free to contact me personally for support at
 rlaplant @ nmr.mgh.harvard.edu (I will just be happy that someone is using the program).
 
-=====--max-edges and thresholds=====
+### --max-edges and thresholds
 **THIS SECTION IS IMPORTANT!**
 
 A little bit of explanation is required to understand the purpose of the 
@@ -187,7 +187,7 @@ of the threshold will be preserved.  As a rule of thumb, the proprtional
 threshold is more valuable for exploratory analysis, and the absolute threshold
 is more valuable for generating figures and visualizing statistics.
 
-=====Datasets and View manager=====
+### Datasets and View manager
 
 cvu is divided into multiple ''datasets.''  When the program starts, only
 one dataset is shown.  It is called "sample data" because it usually represents
@@ -208,7 +208,7 @@ and click delete. The "Sample data" dataset that lives on the main GUI cannot be
 deleted, but you can load a new parcellation and/or matrix over the data that it
 contains.
 
-=====custom parcellations and surfaces====
+### custom parcellations and surfaces
 
 cvu uses freesurfer surfaces to create the surface meshes and freesurfer 
 annotations (clusterings of label files) to position the cortical nodes.  By 
@@ -226,7 +226,7 @@ centered differently.  This makes it unsuitable for visualizing interhemispheric
 connections.  I strongly advise against using custom surfaces because getting 
 them to display in the right place is more trouble than it is worth.
 
-=====circle plot labels=====
+### circle plot labels
 
 The circle plot is designed to be readable.  As such, in high resolution 
 parcellations, many labels must be omitted from the plot in order to make it 
@@ -247,12 +247,12 @@ in practice except when I was explicitly testing this functionality.
 Regardless of which labels are omitted from the text, mousing over a
 region will display a tooltip containing that region.
 
-=====Tractography=====
+### Tractography
 
 Tractography is broken! Very sorry. I hope to fix it sometime in 2014.
 
-===Tools and Features===
-=====Plotting windows=====
+## Tools and Features
+### Plotting windows
 
 cvu currently has three main windows in which data is displayed for 
 visualization -- an interactive 3D brain model rendered with mayavi displaying 
@@ -301,7 +301,7 @@ values of dpi will not translate to images with high dots per inch, but they
 will generate much larger images so the effective image quality will be roughly 
 as specified.
 
-=====Modules=====
+### Modules
 
 cvu will calculate graph partitions and display modules based on minimal cut 
 sets. How to optimally partition a graph into communities is an NP-hard problem.
@@ -326,7 +326,7 @@ If you can't see, try going to "View Module -> View All Modules" to
 recolor them.  Alternatively, you can view each individual module one
 at a time in the "View Module" tab.
 
-=====Scalars and Graph Theoretical Quantities=====
+### Scalars and Graph Theoretical Quantities
 
 cvu is meant to be a visualization tool for networks. As such, it wouldn't
 be complete without visualization of graph theoretical quantities that
@@ -364,7 +364,7 @@ visualization dimensions.
 If you want to visualize some statistics that are not available, you can again
 load Nx1 matrices from files from the "load stats" tab.
 
-=====Movies=====
+### Movies
 
 cvu is able to make movies of the 3D brain.  These movies are created by having 
 the X server grab the screen output from cvu and record it to a video file 
@@ -383,7 +383,7 @@ Additionally, you can specify the framerate and bitrate of the output movie.
 Increasing these parameters above their default values will increase the image 
 quality, at the cost of additional disk space.
 
-=====Colors=====
+### Colors
 
 By clicking on the 'colors' tab within the options panel, you will be able to 
 select different color schemes for each dataset.  Each of these color schemes 
@@ -408,28 +408,28 @@ make these values higher, you won't see anything.  Chances are, you '''will'''
 make this mistake if you use the color editor.  If you do, this is the problem; 
 set your transparency higher!  Sorry that I can't fix this.
 
-=====Python Shell=====
+### Python Shell
 
 There is an interactive python shell in the program.  It is fantastic for 
 looking up data or doing math on the fly.
 
-===Options===
-=====Floating 3D text=====
+## Options 
+### Floating 3D text
 
 Setting this off removes the text floating around the 3D brain.  Note that the 
 text is always disabled when making snapshots due to technical limitations.
 
-=====Thresholds=====
+### Thresholds
 
 See the --max-edges and thresholds section of this manual
 
-=====Surface Style=====
+### Surface Style
 
 Offers several visualizations for the surface triangular mesh (in VTK terms, 
 several different visualizations of the connectivity).  Purely cosmetic 
 differences.
 
-=====Surface Opacity=====
+### Surface Opacity
 
 Changes the opacity of the 3D brain between 0 and 1.  At 1, the 3D brain is 
 completely opaque, effectively making it impossible to see any connections.  At 
@@ -437,7 +437,7 @@ completely opaque, effectively making it impossible to see any connections.  At
 between anatomical specificity and transparency, while high values provide some 
 amusingly useless images.
 
-=====Module Connection Style=====
+### Module Connection Style
 
 When viewing single modules, select which connections are shown
 *Intramodular (default): only connections where both nodes are in the module
@@ -446,7 +446,7 @@ are shown
 shown
 *Both: connections with at least one node in the module are shown
 
-=====Interhemispheric/LH/RH connections=====
+### Interhemispheric/LH/RH connections
 
 There are three types of connections; intrahemispheric connections within only 
 the left hemisphere, intrahemispheric connections within only the right 
@@ -463,27 +463,27 @@ parcellations), only to just turn it off afterwards and wait for it to compute
 again.  This potential inconvenience outweighs the inconvenience of right
 clicking once to effect the desired changes.  I may change this, though
 
-=====LH/RH nodes=====
+### LH/RH nodes
 Selecting these options will remove the spherical nodes from the 3D brain 
 display. Unlike the options to display connection types, this operation is 
 computationally fast and will update the 3D brain immediately.
 
-=====LH/RH surfaces=====
+### LH/RH surfaces
 Selecting these options will remove the gray surfaces from the 3D brain display.
 Unlike the options to display connection types, this operation is 
 computationally fast and will update the 3D brain immediately.
 
-=====Colorbar (connections)=====
+### Colorbar (connections)
 Provides a colorbar in the 3D brain view showing the values associated with
 the connections.
 
-=====Scalar colorbar=====
+### Scalar colorbar
 Provides a colorbar in the 3D brain view showing the values associated with
 scalars (i.e. graph measures).  These measures are always visualized
 between 0 and 1 and the scalar colorbar has to reflect this for technical
 reasons.
 
-==Acknowledgments==
+# Acknowledgments
 
 I did not write every line of code executed by cvu.  I used libraries.  Most of 
 these libraries are BSD-like licensed,
