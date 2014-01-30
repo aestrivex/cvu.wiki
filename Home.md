@@ -15,7 +15,7 @@ From outside the Martinos center, you will need to download and install the
 program and its dependencies.  cvu is on the Python Packages Index (PyPI) 
 which enables you to use tools such as easy-install.
 For hackers or developers, you can also get the source from 
-[https://github.com/aestrivex github].
+https://github.com/aestrivex.
 
 The packages needed are MNE python, numpy/scipy, traits, traitsui,
 matplotlib, mayavi, bctpy and chaco. i *think* that installing these will 
