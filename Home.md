@@ -1,10 +1,5 @@
 "HELP IM A BUG!" -- Calvin and Hobbes
 
-This documentation is also on 
-https://gate.nmr.mgh.harvard.edu/wiki/stufflebeamlab/index.php?title=Connectome_visualization_utility 
-and is probably incomplete
-
-
 
 The connectome visualization utility is a program in development in the 
 Stufflebeam lab specifically designed for the visualization of brain-based 
