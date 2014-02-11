@@ -64,4 +64,9 @@ If you followed my instructions, then the program just gave you the following er
 
 Why did it do this? The reason is because of the `delete` entries. `laus125_alph.txt` has some delete entries in it, because the parcellation contains nodes for `unknown` and `corpus_callosum` that are not widely of great interest (though `corpus_callosum` can be of interest in tractography data). When we specified the ordering file to load along with the adjacency matrix, it faithfully deleted the elements that we asked it to delete, but those elements corresponded to real nodes in the parcellation. (This is always true. Entries labeled `delete` have no effect when specified in the visualization order. They are only meaningful when loading matrices, or scalar quantities. You should use them if the matrix has unwanted ROIs in it).
 
-In order to get the right behavior in this case, we should tell cvu to ignore the `delete` entries by ticking the `ignore deletes` button. Now, it produces the correct visualization. The 3D brain visualization shouldn't have changed, but compare the patterns observed in the matrix and circle visualizations to the figure shown above on this page. Order matters! 
+In order to get the right behavior in this case, we should tell cvu to ignore the `delete` entries by ticking the `ignore deletes` button. Now, it produces the correct visualization. The 3D brain visualization shouldn't have changed, but compare the patterns observed in the matrix and circle visualizations to the figure shown above on this page. Order matters!
+
+
+
+
+This tutorial was designed to teach you how to load parcellations and matrices within the program. However, getting your data to actually show up usefully in cvu might be more tricky, because it requires you to have set up a parcellation and matrix. See [[Strategies for parcellating]] and [[Strategies for matrix generation]].
