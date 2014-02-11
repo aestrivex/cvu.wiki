@@ -1,0 +1,14 @@
+cvu is on pypi (the python packages index).  You can get it with tools such as pip and easy-install.
+
+cvu has the following dependencies:
+* numpy/scipy
+* traits
+* traitsui (and pyface, enable)
+* matplotlib
+* mayavi (and tvtk)
+* chaco
+* bctpy
+* mne-python
+
+Other than bctpy and mne-python, these packages should largely be available from most scientific python distributions including epd/canopy, anaconda, and python(x,y).  bctpy and mne-python are more specialized and
+you may have to install them yourself.
