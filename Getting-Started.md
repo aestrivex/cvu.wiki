@@ -69,4 +69,4 @@ In order to get the right behavior in this case, we should tell cvu to ignore th
 
 
 
-This tutorial was designed to teach you how to load parcellations and matrices within the program. However, getting your data to actually show up usefully in cvu might be more tricky, because it requires you to have set up a parcellation and matrix. See [[Strategies for parcellating]] and [[Strategies for matrix generation]].
+This tutorial was designed to teach you how to load parcellations and matrices within the program. However, getting your data to actually show up usefully in cvu might be more tricky, because it requires you to have set up a parcellation and matrix. See [[Strategies for parcellating and matrix creation]].
