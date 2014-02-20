@@ -38,47 +38,31 @@ how much infomation is printed to stdout or stderr.
 ## max-edges and thresholds
 
 A little bit of explanation is required to understand the purpose of the 
-max-edges option.  When the number of connections is too large, several things
-happen.  One thing that can happen is that there are too many connections for 
-effective visualization; there is too much data to usefully see or make sense of
-anything.  This occurs at around roughly 500 connections (play around with the 
-threshold slider to examine this effect).  Another thing that can happen is that
-cvu has to repeatedly process a very large number of connections, and so becomes
-very slow.  This occurs at around roughly 40000 connections.  In order to 
-improve performance, by default the program (i.e. when --max-edges is not 
-specified or left as 0) will discard all but the first 20000 connections.  This 
-is a soft cap that examines the value of the 20000th strongest connection and 
-includes all connections with an equal value to it, so in practice
-the real max may be slightly higher.  Note that if the soft max considerably 
-exceeds the hard max, the excess connections will be discarded -- again, to 
-override this behavior, increase max-edges.
+`max edges` option, which can be specified on the command line or upon loading an adjacency matrix from within the GUI.
 
-Nonetheless, there may be purposes for which users want to work with more 
-connections than that.  There are two reasons I can imagine to do that: 
-generation of extremely high-resolution images, or calculation of graph 
-statistics on high-resolution data.
+When the number of connections is very large, several things happen. One result is that the visualization becomes cluttered and uninformative -- there are so many connections that it is impossible to see anything or usefully make sense of the data. The point at which the data becomes too cluttered and nothing can be seen depends on the strength distribution of the network, but in most situations it becomes very difficult to make sense of a visualization with more than between 1000-5000 connections.
 
-**IMPORTANT TL;DR** If you do nothing, and ignore max-edges whenever you load 
-data, only the 20000 strongest connections will be displayed!
+Another problem has to do purely with performance. When cvu has to repeatedly process a very large number of connections, it can become very slow -- so slow that the program becomes pretty much unusable. The bottleneck is actually not the 3D brain (which handles large numbers of connections efficiently by storing them all in the same object) but the circle plot. Each edge in the 3D brain is representing by having a few matrices that are slightly larger than they were before that represent the vector and the nodes connected by the edge. Each edge in the circle plot is represnted with its own path object, which is costly. Disabling rendering of the circle plot is one solution that can alleviate this problem, but doing that is always up to the user. Realistically, at around roughly 40000 connections the program is much too slow to use if the circle plot rendering is enabled.
 
-After the roughly 20000 or max-edges connections are removed, there is an 
-additional threshold which limits the number of connections to display.  This 
-threshold is different from the max-edges cutoff in that the program keeps track
-of all of the connections that are not being displayed because they are under 
-threshold, but all connections below the max-edges cutoff are discarded entirely
-and cannot be recovered without loading the adjacency matrix file again with a 
-higher value of max-edges.  As such, any graph statistics that you might 
-calculate with the new threshold will take into account all of the invisible 
-connections up to the max-edges cutoff (but many of these statistics will 
-examine only a proportion of these connections).
+Addressing these two different problems requires different approaches. The first problem is a *visualization* problem, which can be fixed by adjusting the number of connections that are shown on the screen at any one time. The user can adjust this by modifying the threshold.
 
-The display threshold can be either proportional or absolute.  If it is 
-proportional, it will be a number between 0 and 1 -- for instance, if pthresh is
-.90, 10% of connections will be displayed and 90% will be thresholded.  If the 
-threshold is absolute, any connections with an edge value exceeding the value 
-of the threshold will be preserved.  As a rule of thumb, the proprtional 
-threshold is more valuable for exploratory analysis, and the absolute threshold
-is more valuable for generating figures and visualizing statistics.
+The second problem is a *technical* problem. Because the visualization problem typically supersedes the technical problem, the strategy cvu uses is to throttle the number of edges that the program is willing to process/store at all, such that any edges beyond the N largest edges (where N is the max edges parameter) are completely ignored and can't be recovered without reloading the matrix. Again, the user has control over this parameter, but in a way that is a little less interactive.
+
+###Thresholds
+There are two types of thresholds, only one of which is active at any given time. These are a proportional threshold and an absolute threshold. When the program is first started, the threshold type that is chosen initially is the proportional threshold, which has an initial value of .95. This means that 95% of the connections are not currently displayed. For sparse datasets, such as diffusion data where many entries are zero, this offers a poor visualization with only a few connections. In a future release cvu will automatically try to adjust this parameter upon loading a matrix, such that between 500 and 1000 connections are always shown regardless of what proprtion of edges this is, but this isn't done quite yet.
+
+The absolute threshold allows you to specify a specific cutoff point, such that all connections with a value greater than the threshold are shown. This depends on the nature of the connectivity data, which can be anything. For instance, phase-locking value data ranges between 0 and 1, so an appropriate threshold might be 0.1. But other types of data might have different or potentially unbounded ranges. It is up to the user to specify a threshold of an appropriate quantity to use this option, which is never enabled by default. As a rule, I would use proportional thresholds for most purposes (including general exploration of the data), and absolute thresholds for the generation of statistics and figures for which precision is important.
+
+###Max edges
+When max edges is 0, or left unspecified on the command line (in this case it defaults to 0), cvu takes this as a placeholder default value and actually discards all but the 20,000 largest edges. These discarded edges are completely gone; they are not used for visualization, they are not used for calculating network statistics or modular structure (which requires the user to further specify a threshold), they are just gone. The only way to get them back is to reload the matrix with a higher value of `max edges`.
+
+Note that the number 20,000 is not exact. This number is an approximation. Suppose that you had 5 edges tied for 20,000th place, how would you choose one? You might assume it doesn't really matter which one you choose -- and if you have 5 edges, you'd be right. But suppose you had 5,000 or 35,000 edges tied for 20,000th place -- in this case it is a big deal. Whether or not it is a big deal, cvu handles this edge case as follows: all of the edges in the tied position are included, so that the 20,000 largest edges are actually the 20,005 largest edges. No big deal, from a performance perspective.
+
+However, what if the number of edges tied for 20,000th place is 35,000? This is actually not unrealistic, I have had it happen in real data with the following parameters -- suppose you had a parcellation with around 40,000 possible edges but the matrix only had 5,000 data points. In this case, a huge number of edges with value 0 would be tied at the cutoff, that actually aren't needed and you wouldn't ever want to visualize. cvu handles this as follows: if the number of edges that are tied exceeds 200, instead of being kept, they are all thrown away instead. This will work in most situations, but it is possible to run into a matrix where this happens to be the wrong value. If that is true, you could adjust this behavior by simply increasing the value of `max edges`.
+
+There may be purposes for which users want to work with far more connections than I have envisioned.  There are two reasons I can imagine to do that: generation of extremely high-resolution images, or calculation of graph statistics on high-resolution data. For the latter purpose, it is often probably easier to calculate the graph statistics oneself using a standalone script and libraries such as bctpy, and then if visualization is desired, to load the result into cvu.
+
+**IMPORTANT TL;DR: If you do nothing, and ignore max-edges whenever you load data, only the 20000 strongest connections will be displayed!**
 
 ### Datasets and View manager
 
