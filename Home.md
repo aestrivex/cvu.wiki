@@ -4,20 +4,20 @@
 The connectome visualization utility is a program in development in the 
 Stufflebeam lab specifically designed for the visualization of brain-based 
 networks.  The primary developer is Roan LaPlante.  You can contact him at 
-`rlaplant at nmr.mgh.harvard.edu`
+< rlaplant at nmr.mgh.harvard.edu >
 
-== Documentation ==
+## Documentation
 
-*[[Installation]]
-*[[Getting Started]]
-*[[Strategies for parcellating and matrix creation]]
-*[[Usage details (advanced)]]
-*[[Visualization tools and interactive features]]
-*[[Options]]
-*[[Network statistics and modular structure]]
-*[[Acknowledgments]]
+* [[Installation]]
+* [[Getting Started]]
+* [[Strategies for parcellating and matrix creation]]
+* [[Usage details (advanced)]]
+* [[Visualization tools and interactive features]]
+* [[Options]]
+* [[Network statistics and modular structure]]
+* [[Acknowledgments]]
 
-== Acknowledgments ==
+## Acknowledgments
 
 I did not write every line of code executed by cvu.  I used libraries.  Most of 
 these libraries are BSD-like licensed,
