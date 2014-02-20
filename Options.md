@@ -25,7 +25,7 @@ Displays a colorbar showing the mapping of color to connection strength on the 3
 Increases the line thickness. This was originally added for the creation of high resolution images, but
 the resolution is still very bad. I will fix it in the near future.
 
-#######Interhemispheric / Left / Right conns on
+######Interhemispheric / Left / Right conns on
 Turns on or off the connections entirely in the left or right hemispheres, or between hemispheres. In order for this to take effect, you will have to reset the display.
 
 ### Display settings
