@@ -82,4 +82,4 @@ This colormap is used to display the color of entries in the matrix view.
 ### Graph statistics
 ![](http://www.techhouse.org/~nietzsche/cvu/cvu_opts_4.png)
 
-This is a list of network statistics that will be calculated when calculating statistics using the stats panel. See [[statistics]]
+This is a list of network statistics that will be calculated when calculating statistics using the stats panel. See [[Network statistics and modular structure]]
