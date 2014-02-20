@@ -2,33 +2,33 @@ This page is a somewhat disjointed smattering of documentation about how the pro
 
 ## Command line arguments
 
-In order to display connectivity, from your data cvu requires three things:
+In order to display connectivity from your data, cvu requires three things:
 
-*A Freesurfer parcellation (freesurfer .annot files, GIFTI support coming soon)
-*An ordering file (a text file with ROI names)
-*A matrix (common matrix formats such as .npy, .mat, or .txt)
+* A Freesurfer parcellation (freesurfer .annot files, GIFTI support coming soon)
+* An ordering file (a text file with ROI names)
+* A matrix (common matrix formats such as .npy, .mat, or .txt)
 
 The recommended program operation is to run the program with no arguments. That way, the program will automatically display some sample data and you will be able to specify all of these items via the GUI (see [[Getting Started]]).
 
 However, it is also possible to load these arguments, and more, using the command line.
 
 
-*`-d greg, --subjects-dir=greg` The location of SUBJECTS_DIR, which is used to determine the location of the annotation, surface, and segmentation files, as well as any files used to register the diffusion to anatomical space with tractography. The default value of this argument is `path_to_cvu/cvu`, which is meant to be used with fsaverage5. If you specify this argument, you will also have to provide a parcellation, surface, and subject name, along with an appropriate ordering file (specifying visualization order, but you can also optionally specify adjmat order: see [[Getting Started]]), along with an appropriate adjacency matrix.
-*`-p greg, --parc=greg` The parcellation stem. The parcellations will be located at `${SUBJECTS_DIR}/label/lh.greg.annot` and `${SUBJECTS_DIR}/label/rh.greg.annot` (freesurfer format). If these files do not exist, `${SUBJECTS_DIR}/label/*h.greg.gii` (GIFTI format) will be checked.  The default value of this argument is `sparc`, a custom parcellation for the sample data. If this argument is provided to the command line, you will have to provide at least an ordering file and an appropriate adjacency matrix.
-*`-s greg --surf=greg` The surface type to be used. The surfaces will be located at `${SUBJECTS_DIR}/surf/lh.greg` and `${SUBJECTS_DIR}/surf/rh.greg` (freesurfer format). If these files do not exist, `${SUBJECTS_DIR}/surf/lh.greg.gii` and `${SUBJECTS_DIR}/surf/rh.greg.gii` (GIFTI format) will be checked. The default value of this argument is `pial`. You could safely change this to an appropriate surface, such as `white`, without specifying additional arguments. Using the `inflated` surface is not recommended, but is okay for visualizing just a single hemisphere.
-*`-o greg.txt, --order=greg.txt` Location of the ordering file. This ordering file specifies visualization (or parcellation) order, not matrix order (see [[Getting Started]]).  You should make sure this ordering file corresponds to your choice of parcellation and matrix.  The default value is an ordering
+* `-d greg, --subjects-dir=greg` The location of SUBJECTS_DIR, which is used to determine the location of the annotation, surface, and segmentation files, as well as any files used to register the diffusion to anatomical space with tractography. The default value of this argument is `path_to_cvu/cvu`, which is meant to be used with fsaverage5. If you specify this argument, you will also have to provide a parcellation, surface, and subject name, along with an appropriate ordering file (specifying visualization order, but you can also optionally specify adjmat order: see [[Getting Started]]), along with an appropriate adjacency matrix.
+* `-p greg, --parc=greg` The parcellation stem. The parcellations will be located at `${SUBJECTS_DIR}/label/lh.greg.annot` and `${SUBJECTS_DIR}/label/rh.greg.annot` (freesurfer format). If these files do not exist, `${SUBJECTS_DIR}/label/*h.greg.gii` (GIFTI format) will be checked.  The default value of this argument is `sparc`, a custom parcellation for the sample data. If this argument is provided to the command line, you will have to provide at least an ordering file and an appropriate adjacency matrix.
+* `-s greg --surf=greg` The surface type to be used. The surfaces will be located at `${SUBJECTS_DIR}/surf/lh.greg` and `${SUBJECTS_DIR}/surf/rh.greg` (freesurfer format). If these files do not exist, `${SUBJECTS_DIR}/surf/lh.greg.gii` and `${SUBJECTS_DIR}/surf/rh.greg.gii` (GIFTI format) will be checked. The default value of this argument is `pial`. You could safely change this to an appropriate surface, such as `white`, without specifying additional arguments. Using the `inflated` surface is not recommended, but is okay for visualizing just a single hemisphere.
+* `-o greg.txt, --order=greg.txt` Location of the ordering file. This ordering file specifies visualization (or parcellation) order, not matrix order (see [[Getting Started]]).  You should make sure this ordering file corresponds to your choice of parcellation and matrix.  The default value is an ordering
 file consisting of the entries of the `sparc` parcellation in alphabetical order.
-*`-a greg.mat, --adjmat=greg.mat` Location of the adjacency matrix. The default value is the sample data, a 138x138 matrix registered to the `sparc` parcellation.
-*`--adj-order greg.txt` Location of a second ordering file used to specify the matrix order of the provided matrix. The default value is None.
-*`-q` Quiet, turns off some of the messages that are printed to the console during program operation. Does
+* `-a greg.mat, --adjmat=greg.mat` Location of the adjacency matrix. The default value is the sample data, a 138x138 matrix registered to the `sparc` parcellation.
+* `--adj-order greg.txt` Location of a second ordering file used to specify the matrix order of the provided matrix. The default value is None.
+* `-q` Quiet, turns off some of the messages that are printed to the console during program operation. Does
 not affect the errors shown in the GUI.
-*`-v` Verbose (currently does nothing)
-*`--max-edges 46000` Discards all but the strongest ~46000 connections.  See the section on max edges below
-*`-h --help` Display a description of the allowed arguments.
-*`--script` Runs a script.  See [[Scripting]]
+* `-v` Verbose (currently does nothing)
+* `--max-edges 46000` Discards all but the strongest ~46000 connections.  See the section on max edges below
+* `-h --help` Display a description of the allowed arguments.
+* `--script test_script.txt` Runs a script. See [[Scripting]]
 
-*It is important to note that, everything you can do using the command line, you can also do from within
-the GUI.* The only exceptions are for a few operations that only have an effect on the console. Running an external script can be done within the program, but also from the command line. Verbosity or quietness level also only affects the console output, and you cannot adjust it from the GUI, but this is mostly useful only for purposes of debugging.
+It is important to note that, **everything you can do using the command line, you can also do from within
+the GUI.** The only exceptions are for a few operations that only have an effect on the console. Running an external script can be done within the program, but also from the command line. Verbosity or quietness level also only affects the console output, and you cannot adjust it from the GUI, but this is mostly useful only for purposes of debugging.
 
 
 There is only one thing you can do in the command line that cannot also be done
