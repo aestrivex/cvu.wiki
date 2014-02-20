@@ -63,7 +63,7 @@ If the value of the colormap is `file`, a .lut file should be specified. An exam
 
 You can make your own colormaps with .lut files using the [[color editor]]).
 
-To reverse a colormap, check the `reverse` button.
+To invert a colormap so that the highest values correspond to the low end of the colormap and vice versa, check the `reverse` button.
 
 The slider between 0.0 and 0.5 is only usable with the `heat` colormap. With this colormap, extreme values near the end show up in blue or red colors that increase in intensity near the extremes, while colors in the middle are a flat grayish/black color. You can adjust the threshold at which black turns to color with this slider.
 
