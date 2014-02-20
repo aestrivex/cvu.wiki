@@ -42,11 +42,13 @@ A little bit of explanation is required to understand the purpose of the
 
 When the number of connections is very large, several things happen. One result is that the visualization becomes cluttered and uninformative -- there are so many connections that it is impossible to see anything or usefully make sense of the data. The point at which the data becomes too cluttered and nothing can be seen depends on the strength distribution of the network, but in most situations it becomes very difficult to make sense of a visualization with more than between 1000-5000 connections.
 
-Another problem has to do purely with performance. When cvu has to repeatedly process a very large number of connections, it can become very slow -- so slow that the program becomes pretty much unusable. The bottleneck is actually not the 3D brain (which handles large numbers of connections efficiently by storing them all in the same object) but the circle plot. Each edge in the 3D brain is representing by having a few matrices that are slightly larger than they were before that represent the vector and the nodes connected by the edge. Each edge in the circle plot is represnted with its own path object, which is costly. Disabling rendering of the circle plot is one solution that can alleviate this problem, but doing that is always up to the user. Realistically, at around roughly 40000 connections the program is much too slow to use if the circle plot rendering is enabled.
+Another problem has to do purely with performance. When cvu has to repeatedly process a very large number of connections, it can become very slow -- so slow that the program becomes pretty much unusable. The bottleneck is actually not the 3D brain (which handles large numbers of connections efficiently by storing them all in the same object) but the circle plot. Each edge in the 3D brain is representing by having a few matrices that are slightly larger than they were before that represent the vector and the nodes connected by the edge. Each edge in the circle plot is represented with its own path object, which is costly. Disabling rendering of the circle plot is one solution that can alleviate this problem, but doing that is always up to the user. Realistically, at around roughly 40000 connections the program is much too slow to use if the circle plot rendering is enabled.
 
 Addressing these two different problems requires different approaches. The first problem is a *visualization* problem, which can be fixed by adjusting the number of connections that are shown on the screen at any one time. The user can adjust this by modifying the threshold.
 
 The second problem is a *technical* problem. Because the visualization problem typically supersedes the technical problem, the strategy cvu uses is to throttle the number of edges that the program is willing to process/store at all, such that any edges beyond the N largest edges (where N is the max edges parameter) are completely ignored and can't be recovered without reloading the matrix. Again, the user has control over this parameter, but in a way that is a little less interactive.
+
+Note that these problems only affect the 3D brain and circle visualizations and representations. The matrix representation, by contrast, is able to easily store visualize an arbitrarily large number of edges. So neither the threshold or `max edges` option have any effect on the matrix view.
 
 ###Thresholds
 There are two types of thresholds, only one of which is active at any given time. These are a proportional threshold and an absolute threshold. When the program is first started, the threshold type that is chosen initially is the proportional threshold, which has an initial value of .95. This means that 95% of the connections are not currently displayed. For sparse datasets, such as diffusion data where many entries are zero, this offers a poor visualization with only a few connections. In a future release cvu will automatically try to adjust this parameter upon loading a matrix, such that between 500 and 1000 connections are always shown regardless of what proprtion of edges this is, but this isn't done quite yet.
@@ -54,15 +56,18 @@ There are two types of thresholds, only one of which is active at any given time
 The absolute threshold allows you to specify a specific cutoff point, such that all connections with a value greater than the threshold are shown. This depends on the nature of the connectivity data, which can be anything. For instance, phase-locking value data ranges between 0 and 1, so an appropriate threshold might be 0.1. But other types of data might have different or potentially unbounded ranges. It is up to the user to specify a threshold of an appropriate quantity to use this option, which is never enabled by default. As a rule, I would use proportional thresholds for most purposes (including general exploration of the data), and absolute thresholds for the generation of statistics and figures for which precision is important.
 
 ###Max edges
-When max edges is 0, or left unspecified on the command line (in this case it defaults to 0), cvu takes this as a placeholder default value and actually discards all but the 20,000 largest edges. These discarded edges are completely gone; they are not used for visualization, they are not used for calculating network statistics or modular structure (which requires the user to further specify a threshold), they are just gone. The only way to get them back is to reload the matrix with a higher value of `max edges`.
+When max edges is 0, or left unspecified on the command line (in this case it defaults to 0), cvu takes this as a placeholder default value and actually discards all but the 20,000 largest edges. These discarded edges are completely gone; they are not included at all in the 3D brain or circle visualizations, they are just gone. The only way to show them back in these visualizations is to reload the matrix with a higher value of `max edges`.
 
 Note that the number 20,000 is not exact. This number is an approximation. Suppose that you had 5 edges tied for 20,000th place, how would you choose one? You might assume it doesn't really matter which one you choose -- and if you have 5 edges, you'd be right. But suppose you had 5,000 or 35,000 edges tied for 20,000th place -- in this case it is a big deal. Whether or not it is a big deal, cvu handles this edge case as follows: all of the edges in the tied position are included, so that the 20,000 largest edges are actually the 20,005 largest edges. No big deal, from a performance perspective.
 
-However, what if the number of edges tied for 20,000th place is 35,000? This is actually not unrealistic, I have had it happen in real data with the following parameters -- suppose you had a parcellation with around 40,000 possible edges but the matrix only had 5,000 data points. In this case, a huge number of edges with value 0 would be tied at the cutoff, that actually aren't needed and you wouldn't ever want to visualize. cvu handles this as follows: if the number of edges that are tied exceeds 200, instead of being kept, they are all thrown away instead. This will work in most situations, but it is possible to run into a matrix where this happens to be the wrong value. If that is true, you could adjust this behavior by simply increasing the value of `max edges`.
+However, what if the number of edges tied for 20,000th place is 35,000? This is actually not unrealistic, I have had it happen in real data with the following parameters -- suppose you had a parcellation with around 40,000 possible edges but the matrix only had 5,000 data points. In this case, a huge number of edges with value 0 would be tied at the cutoff, that actually aren't needed and you wouldn't ever want to visualize. cvu handles this as follows: if the number of edges that are tied exceeds 200, instead of being kept, they are all thrown away instead. This will work in most situations, but it is possible to run into a matrix where this happens to be the wrong value. In that case, you could adjust this behavior by simply increasing the value of `max edges`.
 
 There may be purposes for which users want to work with far more connections than I have envisioned.  There are two reasons I can imagine to do that: generation of extremely high-resolution images, or calculation of graph statistics on high-resolution data. For the latter purpose, it is often probably easier to calculate the graph statistics oneself using a standalone script and libraries such as bctpy, and then if visualization is desired, to load the result into cvu.
 
 **IMPORTANT TL;DR: If you do nothing, and ignore max-edges whenever you load data, only the 20000 strongest connections will be displayed!**
+
+Note also that edge thresholding and the `max edges` parameter affect the 3D brain and circle plot visualizations only, which become cluttered with a huge number of edges.  They *do not affect the connectivity matrix view in any way,* nor do they affect the underlying data held in matrix form. Consequently *they are completely unrelated to calculating network statistics.* When calculating network statistics, you must specify a threshold from which to threshold the matrix so that the statistical measure
+can be generated. This threshold is totally unrelated to the threshold used for visualization because it contains all the edges, not just those left by `max edges`. See [[Statistics]].
 
 ### Datasets and View manager
 
@@ -85,41 +90,24 @@ and click delete. The "Sample data" dataset that lives on the main GUI cannot be
 deleted, but you can load a new parcellation and/or matrix over the data that it
 contains.
 
-### custom parcellations and surfaces
+## fsaverage5 or subject-specific morphology?
 
-cvu uses freesurfer surfaces to create the surface meshes and freesurfer 
-annotations (clusterings of label files) to position the cortical nodes.  By 
-default, the program uses the fsaverage5 brain for all the node locations and 
-the pial surface for display.  However, it is possible to use other surfaces and
-other brain registrations.  The most likely use of other brain registrations is 
-for clinical data; it may be of interest to visualize the connectivity and node 
-locations on the brain of a patient with a lesion, for instance.  Users familiar
-with freesurfer will find it straightforward to specify this morphology by 
-specifying SUBJECT and SUBJECTS_DIR. The parcellation must be encoded as an 
-annotation (.annot) file.  There are other surfaces that may be used as opposed
-to the pial.  The orig and white surfaces (generated by freesurfer) are ok, but 
-the inflated surface doesn't display properly because its hemispheres are 
-centered differently.  This makes it unsuitable for visualizing interhemispheric
-connections.  I strongly advise against using custom surfaces because getting 
-them to display in the right place is more trouble than it is worth.
+Most of the time individual morphology is not necessary to show in cvu nor is it relevant to visualizing the network. In fact, it can be (slightly) detrimental to performance because the average brain fsaverage5 which is used by default is heavily and has an order of magnitude fewer vertices to encode.  For this reason, unless there is a specific reason to do so, I recommend using fsaverage5 for most network and not
+subject brains.
+
+The one exception, is when you wish to use cvu to visualize tractography. Typically the benefit of doing this as compared to using a more specialized tractogaphy viewer such as TrackVis, is that you can overlay the tractography with abstract connectivity and compare the two in the same visualization. In this case, you will need to use the subject's individual morphology.
+
+If you are using a customized parcellation other than the Lausanne parcellations (see [[Strategies for parcellating and matrix creation]]), you might need to morph this parcellation to fsaverage5 using freesurfer, using either a slower process of `mri_label2label` and `mris_label2annotation` or using `mris_ca_label` with the parcellation atlas directly on the fsaverage5 brain. You only have to do this once, but it is a long and annoying process. So, use of individual subject morphology in order to not do that, is also a pretty good reason.
 
 ## circle plot labels
 
-The circle plot is designed to be readable.  As such, in high resolution 
-parcellations, many labels must be omitted from the plot in order to make it 
-actually be readable.  This is inescapable, but this behavior is undesirable if 
-you are interested in a particular region and would like to create a figure that
-helps to visualize that region specifically.  Such a figure is not useful if 
-the region of interest is not even labeled.  In this case, you can specify a 
-number of regions that are required to be among those labeled on the plot, by 
-pressing the "force display of ROIs" button from the load adjmat menu.  You may 
-only make this specification prior to loading the connectivity data (e.g. the 
-adjacency matrix). Doing this will relax the spatial restrictions slightly,
-but it is possible that this operation may fail (imagine the extreme case in
-which the user specified that every region must be labeled).  If cvu cannot
-figure out how to spatially organize all of the labels that are required, it
-will just fail with an error message.  This has never actually happened to me
-in practice except when I was explicitly testing this functionality.
+The circle plot needs to be readable. In high resolution parcellations, the default behavior was to display all labels which caused the labels to be anything but readable. As such, cvu uses a very complex algorithm to omit many labels from the plot in order to ensure readability of certain labels and to try to annotate many important regions. Most of the time this is completely automated, and will not require any input from the user or cause any problems -- you probably won't notice anything other than that the circle plot is nice and awesome and the labels can be read, yay!
 
-Regardless of which labels are omitted from the text, mousing over a
-region will display a tooltip containing that region.
+However, there is a situation in which this is a serious problem: suppose that you wanted to use the circle plot in order to analyze connectivity aound a particular region R. You might want to make a figure showing the connections emanating from this region, and then publish it in a paper. You are particularly interested in whether that region has strong connectivity to other regions A, B, and C. In this case, you might not care about most of the labels on the plot, but the plot should absolutely have labels for R,A,B,C. But they might have been removed by the algorithm which ensures that the plot is readable.
+
+In this case, you can specify a number of labels that need to be included in the plot. This is mostly a manual task -- it is not sanitized and it is required to spell the labels exactly as they are written in the ordering file. These labels all have to be specified at the time when the matrix is loaded. Use the dialog shown:
+
+
+cvu guarantees that any labels you specify here will be included in the plot, possibly at the expense of other labels that have not been specified. It is possible in principle to overspecify -- imagine the extreme case where you required every label in the parcellation to be included for a high resolution parcellation. If this happens, cvu will crash and tell you that it could not find a suitable arrangement including all the labels you asked for. This has never happened to me except when I was explicitly testing this functionality. If you legitimately run into this problem without trying to, please let me know, because I will be stunned.
+
+Regardless of which labels are omitted from the plot, they can always be seen by mousing over a region which will display a tooltip with the label.
