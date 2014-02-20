@@ -4,7 +4,7 @@
 The connectome visualization utility is a program in development in the 
 Stufflebeam lab specifically designed for the visualization of brain-based 
 networks.  The primary developer is Roan LaPlante.  You can contact him at 
-< rlaplant at nmr.mgh.harvard.edu >
+`rlaplant at nmr.mgh.harvard.edu`
 
 == Documentation ==
 
