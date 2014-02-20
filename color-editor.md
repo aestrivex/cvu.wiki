@@ -1,0 +1,1 @@
+Using the color editor is somewhat complex
