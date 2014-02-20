@@ -106,26 +106,17 @@ There may be purposes for which users want to work with far more connections tha
 Note also that edge thresholding and the `max edges` parameter affect the 3D brain and circle plot visualizations only, which become cluttered with a huge number of edges.  They *do not affect the connectivity matrix view in any way,* nor do they affect the underlying data held in matrix form. Consequently *they are completely unrelated to calculating network statistics.* When calculating network statistics, you must specify a threshold from which to threshold the matrix so that the statistical measure
 can be generated. This threshold is totally unrelated to the threshold used for visualization because it contains all the edges, not just those left by `max edges`. See [[Statistics]].
 
-### Datasets and View manager
+## Datasets and View manager
 
-cvu is divided into multiple ''datasets.''  When the program starts, only
-one dataset is shown.  It is called "sample data" because it usually represents
-the sample dataset except when cvu is started with command line arguments.  Even
-if the program is started with command line arguments such that another matrix is
-displayed and not the sample data, the initial dataset is still called "sample
-data."
+cvu is divided into multiple ''datasets.'' A dataset consists of a parcellation, a matrix, and all the settings and metadata that apply to the current visualizations described by that dataset. When the program starts, only one dataset is shown.  It is called `sample data`. This is true even if command line arguments were used to load some data other than the sample data upon loading the program.
 
-When you load new parcellations, you have the option to select "create new dataset."
-If you do, the currently selected dataset is ignored and instead a new dataset will
-be created in a new window.  Other than being in a new window that has a different
-shape, this dataset functions exactly the same as the sample dataset.
+Each operation in almost every window operates on a specific dataset. The dataset it refers to is selected using a drop down menu (that is initially populated with only the sample dataset). Different data can be loaded on top of each dataset -- for example, you can start the program with the normal sample data, and then load some other parcellation and matrix without creating a new dataset. In this case, you have replaced the sample dataset -- but it is still called "sample dataset". You can rename this or any other dataset in the `manage views` dialog by clicking on the entry with the dataset name.
 
-When a dataset window is closed, the dataset is not deleted from cvu.  cvu is still
-keeping track of the state of that visualization and the data itself.  To delete
-the dataset, open "manage views", select the dataset from the table at left,
-and click delete. The "Sample data" dataset that lives on the main GUI cannot be
-deleted, but you can load a new parcellation and/or matrix over the data that it
-contains.
+When you load new parcellations, you have the option to select "new dataset." If you do, a new window will be spawned containing the new dataset and program control will proceed as normally. The program now is keeping track of multiple datasets, and different dialogs should be able to operate on different datasets arbitrarily based on the drop down menus. Each menu keeps track of what dataset it refers to separately, so make sure to adjust these before applying operations (this is quite annoying, and I will definitely try to improve it at some point but it works currently and I have other priorities in development).
+
+I suggest loading data on top of the sample dataset unless you have multiple matrices you would like to specifically visually compare.
+
+Note also that closing a window does not cause cvu to lose track of a dataset. You can still reopen that dataset in the view manager, and it will pop up in a new window. In order to cause cvu to really forget a dataset, you have to delete it from the view manager.
 
 ## fsaverage5 or subject-specific morphology?
 
