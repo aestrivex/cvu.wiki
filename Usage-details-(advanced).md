@@ -1,15 +1,4 @@
-This page is a smattering of details about how the program runs. This information reflects design choices about the program that were made in order to maximize its flexibility while still offering reasonable automatic performance.
-
-This section documents the design logic of how cvu chooses to represent
-much of its data.  Selecting an appropriate visualization of any type of data
-is, in principle, a hard problem to solve.  Therefore, some of the choices
-for design and data representation for brain network data are logical and might
-constitute the simplest possible representations of that data, but may still 
-not necessarily be intuitive to use or understand.
-
-As such, this section is devoted to explaining topics that are not immediately
-obvious from using the program.  Some of which are critical for using
-cvu correctly and understanding what it is doing!
+This page is a somewhat disjointed smattering of documentation about how the program runs. Most of the details here document features and design choices for how to do data representation that may not be immediately obvious. Some of these features -- mainly handling of max edges and thresholding -- have a considerable effect on the program behavior and performance.
 
 ## Command line arguments
 
