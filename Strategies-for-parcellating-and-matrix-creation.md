@@ -24,3 +24,10 @@ In functional connectivity using EEG, MEG, fMRI, or a variety of other possible 
 There are many tools that will support calculation of connectivity directly from label or annotation files, including `mri_segstats` and `MNE python`.  If you have suggestions for other software packages -- especially those that do functional connectivity in fMRI very easily -- please send them to me and I'll be happy to feature them here.
 
 ## Using your own parcellations
+
+If you create your own parcellations, there are a few things to keep in mind.
+
+* GIFTI might support multi-hemisphere parcellations, but cvu does not.
+* Each region in the parcellation has to be `$REGIONNAME-$HEMI` such as `frontalpole_div2-lh`. I think that freesurfer annotations will generally take care of this labeling for you, but GIFTI might not.
+
+In general hemispheres and label names including hemispheres are handled very strictly and slight deviations from format cause things to go awry. Assuming a certain structure for the parcellation drastically simplifies the task of parsing and organizing the parcellations.
