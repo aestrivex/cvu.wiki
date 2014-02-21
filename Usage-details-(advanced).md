@@ -110,7 +110,7 @@ Note that the number 20,000 is not exact. This number is an approximation. Suppo
 
 However, what if the number of edges tied for 20,000th place is 35,000? This is actually not unrealistic, I have had it happen in real data with the following parameters -- suppose you had a parcellation with around 40,000 possible edges but the matrix only had 5,000 data points. In this case, a huge number of edges with value 0 would be tied at the cutoff, that actually aren't needed and you wouldn't ever want to visualize. cvu handles this as follows: if the number of edges that are tied exceeds 200, instead of being kept, they are all thrown away instead. This will work in most situations, but it is possible to run into a matrix where this happens to be the wrong value. In that case, you could adjust this behavior by simply increasing the value of `max edges`.
 
-There may be purposes for which users want to work with far more connections than I have envisioned.  There are two reasons I can imagine to do that: generation of extremely high-resolution images, or calculation of graph statistics on high-resolution data. For the latter purpose, it is often probably easier to calculate the graph statistics oneself using a standalone script and libraries such as bctpy, and then if visualization is desired, to load the result into cvu.
+There may be purposes for which users want to work with far more connections than I have envisioned.  There is one good reason I can imagine: generation of extremely high-resolution images. Increasing the `max edges` parameter affords this flexibility.
 
 **IMPORTANT TL;DR: If you do nothing, and ignore max-edges whenever you load data, only the 20000 strongest connections will be displayed!**
 
