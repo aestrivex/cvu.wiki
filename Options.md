@@ -52,7 +52,7 @@ Turns on or off the left hemisphere and right surfaces in the 3D brain view.
 
 ######Disable circle rendering
 Disables rendering of the circle plot at all. At high resolution parcellations, rendering the circle plot
-can be very slow. See ([[max edges|Usage details (advanced)#max edges and thresholds]])
+can be very slow. Even so, this option only provides a modest improvement in performance. See ([[max edges|Usage details (advanced)#max edges and thresholds]])
 
 ### Colors
 ![](http://www.techhouse.org/~nietzsche/cvu/cvu_opts_3.png)
