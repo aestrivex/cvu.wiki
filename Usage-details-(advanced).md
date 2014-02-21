@@ -68,9 +68,20 @@ These keywords will *automatically* be translated into subcortical structures wh
 
 Matrix ordering files specify the order of ROIs within a matrix.  When a parcellation is loaded successfully, the `labnam` attribute of the corresponding dataset is populated with the names of items in the parcellation that were successfully used. Each entry in the matrix ordering file must locate a corresponding entry in the `labnam` attribute -- unless that entry is the keyword `delete`. If an entry is not found in the parcellation currently loaded in the program, an error will be returned.
 
-If an entry is `delete`, it denotes that the entry in the matrix is not in the parcellation and should be skipped (unless the `ignore deletes` option is selected, in which case it is ignored but does not cause a row of the matrix to be skipped). This requires that the matrix be of larger size than the parcellation.
+If an entry is `delete`, it denotes that the entry in the matrix is not in the parcellation and should be skipped (unless the `ignore deletes` option is selected, in which case it is ignored but does not cause a row of the matrix to be skipped). The presence of any delete entries (except with `ignore deletes`) requires that the matrix be of larger size than the parcellation.
 
 Matrix ordering files can be used for node-specific scalars or community affiliation vectors as well.
+
+###Tips about ordering files
+
+In practice there are a few convenient behaviors of these semantics, with the intention that you should be able to widely reuse ordering files for a particular parcellation.
+
+The most inconvenient feature is that each entry in an ordering file except delete must correspond to an ROI in the parcellation. For instance, if your ordering file contained an entry `fishblag`, and you tried to use this file as both a visualization and matrix file, it would fail, because visualization order prints a warning and ignores this entry, while in a matrix ordering it would fail to find the corresponding entry in the parcellation. These same semantics would apply if your ordering file contained an incorrect entry such as, say, `lh_fronatlpole` (note the misspelling).
+
+This considerable inconvenience aside, there are two very good features about ordering file semantics.
+
+1. You can use the same ordering file for both visualization and matrix order, just to get rid of unwanted regions such as `lh_unknown` from Freesurfer's aparc or the lausanne parcellations that are automatically inserted into the matrix by tools that operate on annotations (such as `mri_segstats`).
+2. You can create a matrix in a convenient order to compute (such as alphabetical order), but display the data in a more principled order that has something to do with the spatial organization and/or other properties of the ROIs themselves.
 
 ## max-edges and thresholds
 
