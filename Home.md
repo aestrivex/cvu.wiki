@@ -15,6 +15,7 @@ networks.  The primary developer is Roan LaPlante.  You can contact him at
 * [[Visualization tools and interactive features]]
 * [[Options]]
 * [[Network statistics and modular structure]]
+* [[Scripting]]
 * [[Color editor]]
 * [[Acknowledgments]]
 
