@@ -104,7 +104,7 @@ There may be purposes for which users want to work with far more connections tha
 **IMPORTANT TL;DR: If you do nothing, and ignore max-edges whenever you load data, only the 20000 strongest connections will be displayed!**
 
 Note also that edge thresholding and the `max edges` parameter affect the 3D brain and circle plot visualizations only, which become cluttered with a huge number of edges.  They *do not affect the connectivity matrix view in any way,* nor do they affect the underlying data held in matrix form. Consequently *they are completely unrelated to calculating network statistics.* When calculating network statistics, you must specify a threshold from which to threshold the matrix so that the statistical measure
-can be generated. This threshold is totally unrelated to the threshold used for visualization because it contains all the edges, not just those left by `max edges`. See [[Statistics]].
+can be generated. This threshold is totally unrelated to the threshold used for visualization because it contains all the edges, not just those left by `max edges`. See [[Statistics|Network statistics and modular structure]].
 
 ## Datasets and View manager
 
