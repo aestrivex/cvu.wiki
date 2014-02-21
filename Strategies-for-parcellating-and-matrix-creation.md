@@ -21,6 +21,6 @@ Connectomemapper will natively create labels for the Lausanne parcellation and r
 
 In functional connectivity using EEG, MEG, fMRI, or a variety of other possible methods such as fNIRS, ECoG, and others, there are a variety of statistical methods for examining codependencies and correlations between timeseries. The objective in calculating connectivity for these modalities is to extract the average signal corresponding to the ROIs (typically using surface-based analysis, but voxel-based analysis is also a possibility) and then perform correlational and/or spectral and/or effective connectivity calculations on these timeseries. The choice of calculation is up to you.
 
-There are many tools that will support calculation of connectivity directly from label or annotation files, including `mri_segstats` and `MNE python`.  If you have suggestions for other software packages -- especially those that do functional connectivity in fMRI very easily -- please send them to me.
+There are many tools that will support calculation of connectivity directly from label or annotation files, including `mri_segstats` and `MNE python`.  If you have suggestions for other software packages -- especially those that do functional connectivity in fMRI very easily -- please send them to me and I'll be happy to feature them here.
 
 ## Using your own parcellations
