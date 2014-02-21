@@ -2,6 +2,7 @@ cvu is on pypi (the python packages index).  You can get it with tools such as p
 
 cvu has the following dependencies:
 * numpy/scipy
+* wxpython
 * traits
 * traitsui (and pyface, enable)
 * matplotlib
@@ -10,5 +11,6 @@ cvu has the following dependencies:
 * bctpy
 * mne-python
 
-Other than bctpy and mne-python, these packages should largely be available from most scientific python distributions including epd/canopy, anaconda, and python(x,y).  bctpy and mne-python are more specialized and
-you may have to install them yourself.
+Other than bctpy and mne-python, these packages should largely be available from most scientific python distributions including epd/canopy, anaconda, and python(x,y).  bctpy and mne-python are more specialized and you may have to install them yourself.
+
+cvu is designed to run with wxpython only. It could probably work in principle with Qt which is fairly well supported by traitsui, but I wrote some custom editors that only have wxpython versions, and supporting Qt would be considerable extra work that is not a high priority.
