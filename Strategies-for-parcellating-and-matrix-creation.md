@@ -13,4 +13,14 @@ What this tutorial will describe is
 
 ## Using the lausanne parcellations
 
+Broadly, as far as the use of parcellations are concerned, there are two broad methods of connectivity calculation, that differ between structural and functional connectivity.
+
+In structural connectivity, the objective is typically to employ a tract or fiber counting scheme, where the number of tracts from the seed to target region is counted and normalized by the ROIs' sizes and distance. To do this, the regions will generally need to be represented as volumes. In diffusion imaging, it is generally more convenient to represent these ROIs as volumes in the diffusion space, than to represent the diffusion tensors, ODFs, or tracts in anatomical space.
+
+Connectomemapper will natively create labels for the Lausanne parcellation and register them to the B0 space. Tractography done using FSL `bedpostx` or `qboot` can be analyzed with classification targets using `probtrackx`, which requires a linear registration to between the anatomical space in which the ROIs are defined, but the ROIs can be left as a surface if desired. `DSI Studio` is an excellent program which requires the user to provide a nonoverlapping ROIs in a volume in the B0 space. To do this, I wrote a simple script to extract each ROI to a volume on the white matter boundary, linearly register each ROI (in volume) to the diffusion space, calculate its center of mass, and then fix the problem of overlapping ROIs by assigning each voxel on the white matter surface to the ROI with the closest center of mass (picking randomly in case of a tie).
+
+In functional connectivity using EEG, MEG, fMRI, or a variety of other possible methods such as fNIRS, ECoG, and others, there are a variety of statistical methods for examining codependencies and correlations between timeseries. The objective in calculating connectivity for these modalities is to extract the average signal corresponding to the ROIs (typically using surface-based analysis, but voxel-based analysis is also a possibility) and then perform correlational and/or spectral and/or effective connectivity calculations on these timeseries. The choice of calculation is up to you.
+
+There are many tools that will support calculation of connectivity directly from label or annotation files, including `mri_segstats` and `MNE python`.  If you have suggestions for other software packages -- especially those that do functional connectivity in fMRI very easily -- please send them to me.
+
 ## Using your own parcellations
