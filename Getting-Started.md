@@ -37,12 +37,12 @@ To load your data, you'll have to first load the parcellation and then the adjac
 First, click on "load a parcellation".  You'll see this window:
 ![](http://techhouse.org/~nietzsche/cvu/cvu_gs_2.png)
 
-For now, leave all of the fields that are filled in as they are. Next to the parcellation field, type "laus125".  For "label display order", click the button and navigate to `/path_to_cvu/orders/laus125_alph.txt`
+For now, leave all of the fields that are filled in as they are. Next to the parcellation field, type `laus125`.  For "label display order", click the button and navigate to `/path_to_cvu/orders/laus125_alph.txt`
 
 You should see this:
 ![](http://techhouse.org/~nietzsche/cvu/cvu_gs_3.png)
 
-What has happened is that we loaded a parcellation called "laus125".  This parcellation is represented by two annotation files in `path_to_cvu/cvu/fsavg5/label` called `lh.laus125.annot` and `rh.laus125.annot`.  These files are in freesurfer annotation format.  If your data does not use one of the Lausanne parcellation schemes (see Cammoun et al. 2012), then you will have to create a file like that.  You can do it using freesurfer's `mris_label2annot` if you have label files for your ROIs.  You should store the annotations in the `label` subject's freesurfer reconstruction, and you'll just need to set the `SUBJECTS_DIR` and `SUBJECT` fields accordingly when you load the parcellation. Specifically, cvu will look for the annotation files in `$SUBJECTS_DIR/$SUBJECT/label`.
+What has happened is that we loaded a parcellation called `laus125`.  This parcellation is represented by two annotation files in `path_to_cvu/cvu/fsavg5/label` called `lh.laus125.annot` and `rh.laus125.annot`.  These files are in freesurfer annotation format.  If your data does not use one of the Lausanne parcellation schemes (see Cammoun et al. 2012), then you will have to create a file like that.  You can do it using freesurfer's `mris_label2annot` if you have label files for your ROIs.  You should store the annotations in the `label` subject's freesurfer reconstruction, and you'll just need to set the `SUBJECTS_DIR` and `SUBJECT` fields accordingly when you load the parcellation. Specifically, cvu will look for the annotation files in `$SUBJECTS_DIR/$SUBJECT/label`.
 
 The sample visualizations we've seen so far use the _fsaverage5_ average brain. This is ok, even if our subject is not as symmetrical as fsaverage5, because we are looking for the complex properties of networks. However, if you specify your subject in place of 'fsavg5', you can look at your subject's morphology too.
 
