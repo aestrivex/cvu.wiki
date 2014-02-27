@@ -9,6 +9,17 @@ Right clicking undoes this, and shows all connections, subject to the contraints
 
 ####Panning, Zooming, Rotating
 
+######Panning
+To pan the scene, depress Shift and drag using the left mouse button. Alternately, depress middle mouse button and drag.
+
+######Zooming
+To zoom in and out, scroll the mouse wheel up and down. Alternately, depress the right mouse button and drag up/right or left/down.
+
+######Rotating
+To rotate the scene in 3 dimensions about center of the scene -- that is, to adjust the orientation up/down/left/right of the normal facing the camera -- to left click and drag.
+
+To rotate the scene in 2 dimensions about the center of the scene -- that is, to rotate the axes about the normal facing the camera -- left click and drag while ctrl is depressed.
+
 ####Interactor Keypresses
 
 Pressing the following buttons while the mouse is in the brain view have the following effects:
@@ -18,6 +29,14 @@ Pressing the following buttons while the mouse is in the brain view have the fol
 
 * `T` -- Switches from joystick to trackball style. In the trackball style, the amount of rotation and movement of the camera (or actors) is proportional to the magnitude of the mouse motion (i.e., the overall distance that the mouse has traveled while depressed). This is the default style.
 * `J` -- Switches from trackball to joystick style. In the joystick style, the speed of rotation and movement of the camera is proportional to the distance from the center of the view when the mouse is depressed. The view will continue moving even if the mouse is not moving, as long as the mouse is not at the center of the view (like a joystick).
+
+* `S` -- Tries to save a snapshot of the scene using the parameters currently held by the scene. Instead of using this, it is recommended to configure the snapshot using `Take snapshot` which allows the user to adjust the image resolution.
+
+* `R` -- Resets the focus of the view to the center of the objects currently shown in the scene.
+
+* `F` -- causes the scene to center on wherever the mouse is.
+
+* `3` -- toggles on or off something called stereo mode, which might do something interesting if you have some sort of 3D glasses but on my system all it appears to do is make the scene turn red and prevents all interaction. 
 
 ####Toolbar
 
