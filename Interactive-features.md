@@ -9,7 +9,15 @@ Right clicking undoes this, and shows all connections, subject to the contraints
 
 ####Panning, Zooming, Rotating
 
-####Keypresses
+####Interactor Keypresses
+
+Pressing the following buttons while the mouse is in the brain view have the following effects:
+
+* `A` -- Switches from camera to actor style.  In the actor style, you can manipulate VTK actors. For instance, you could click on a node and drag it in some direction, which causes all the nodes in a single hemisphere (which are represented as a single VTK source) to move around and become misaligned from the brain surface. However, you will not be able to manipulate the camera (the field of view). In cvu, the actor style is generally worthless. If you accidentally trigger it, just switch back to camera style by pressing `C`.
+* `C` -- Switches from actor to camera style. In the camera style, the camera is a disembodied field of view that can be arbitrarily manipulated (zoomed, panned, or rotated) by as described above, in contrast to the actor style where none of this is true. This is the default style.
+
+* `T` -- Switches from joystick to trackball style. In the trackball style, the amount of rotation and movement of the camera (or actors) is proportional to the magnitude of the mouse motion (i.e., the overall distance that the mouse has traveled while depressed). This is the default style.
+* `J` -- Switches from trackball to joystick style. In the joystick style, the speed of rotation and movement of the camera is proportional to the distance from the center of the view when the mouse is depressed. The view will continue moving even if the mouse is not moving, as long as the mouse is not at the center of the view (like a joystick).
 
 ####Toolbar
 
