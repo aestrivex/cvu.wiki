@@ -17,7 +17,7 @@ This script, along with a sample dataset collected from UMCD in this way, is pro
 
 The script requires the (text) file containing ROI coordinates, the (text, non-compliant) ordering file containing ROI names, and the left and right surfaces. It produces a left and right annotation, and a compliant ordering file. The name of the output annotation (to be input into cvu) is `nki`.
 
-`
+```
 #!/usr/bin/env python
 
 import numpy as np
@@ -99,7 +99,7 @@ mne.parc_from_labels(labs_lh, None, annot_fname='lh.%s.annot'%annot_name,
 	overwrite=True)
 mne.parc_from_labels(labs_rh, None, annot_fname='rh.%s.annot'%annot_name,
 	overwrite=True)
-`
+```
 
 
 Note that there is a little bit of "magic" in this script to handle ordering files. Specifically, it assumes that every ROI in the noncompliant ordering file starts with "L","l","R", or "r". This is true of the sample nki data but obviously isn't true of every dataset in general.
