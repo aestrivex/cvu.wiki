@@ -2,16 +2,18 @@ The [[UCLA multimodal connectivity database (UMCD)|http://umcd.humanconnectomepr
 
 Like cvu, UMCD represents its connectomes using an NxN connectivity matrix. However instead of providing an annotation or label files to denote the parcels used, UMCD's datasets come with a text file describing the ROI names in order (basically an ordering file as in cvu, except not necessarily compliant with [[cvu's rules about handling hemispheres|Usage details (advanced)#ordering files]]), and an Nx3 matrix describing the ROI centers in XYZ coordinates, in the same order, which is unlike anything in cvu.  In cvu, ROI locations are determined by the parcellation, which indicates their location on the surface which is then extracted.
 
-Determining the ROI locations by allowing the user to specify them as anything is problematic because they may not correspond to the same coordinate space. Instead of allowing this as input, the following workflow is devised:
+Determining the ROI locations by allowing the user to specify them as anything is problematic because they may not correspond to the same coordinate space. Instead of allowing this as input, I devised a workflow for dealing with this type of data. The basic idea is to create a "degenerate" annotation which has a bunch of labels at the closest locations possible to the ROIs specified, but most of the annotation remains blank, without any labels assigned.
+
+In more detail, the steps required are as follows:
 
 * 1. If the ROI centroids are in some arbitrary coordinate space the user needs to transform them into the anatomical space.
-* 2. For each node, create a label file with exactly one vertex corresponding to a point near that label.
+* 2. For each node, create a label file with exactly one vertex corresponding to a point at the minimum distance on the label from the ROI centroid.
 * 3. Create an annotation based on these labels.
 * 4. Create an ordering file similar to the ordering file provided but compliant with cvu's rules about hemispheres and labels
 
 A short python script is provided to do steps 2-4.
 
-This script, along with a sample dataset collected from UMCD in this way, is provided at `path_to_cvu/docs/tutorials/degenerate_annotation`
+This script, along with a sample dataset collected from UMCD in this way, is provided at `path_to_cvu/docs/tutorials/degenerate_annotation`.  This dataset, along with the rest of the data that I played around with on UMCD, satisfies (1) automatically; the atlas it is defined in is already in anatomical space.
 
 The script requires the (text) file containing ROI coordinates, the (text, non-compliant) ordering file containing ROI names, and the left and right surfaces. It produces a left and right annotation, and a compliant ordering file. The name of the output annotation (to be input into cvu) is `nki`.
 
@@ -103,6 +105,6 @@ mne.parc_from_labels(labs_rh, None, annot_fname='rh.%s.annot'%annot_name,
 Note that there is a little bit of "magic" in this script to handle ordering files. Specifically, it assumes that every ROI in the noncompliant ordering file starts with "L","l","R", or "r". This is true of the sample nki data but obviously isn't true of every dataset in general.
 
 
-Notice also that this annotation includes some subcortical ROIs which are displayed on the surface.
+Notice also that this annotation includes some subcortical ROIs which are displayed on the nearest point on the surface, which this method of creating a degenerate annotation does not discriminate against.
 
 ![](http://techhouse.org/~nietzsche/cvu/cvu_tut_ucmd_1.png)
