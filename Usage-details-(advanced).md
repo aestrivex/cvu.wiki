@@ -41,7 +41,7 @@ This information is described within the [[Getting started]] tutorial, but as it
 
 Ordering files are text files that contain entries with region names such as `lh_frontalpole_2`.
 
-**All ordering files must have entries that look like this, with a hemisphere and an underscore before the region name.**
+**All ordering files must have entries that look like this, with a hemisphere and an underscore before the region name. All entries in ordering files are case insensitive.**
 
 There are two types of ordering files. These are *visualization* ordering files, which refer to the intended order of ROIs present in the visualization and are specified when loading a parcellation, and *matrix* ordering files, which refer to the order of ROIs as they actually are in the matrix and are specified when loading a matrix. These ordering files have slightly different semantics, as descibed below.
 
