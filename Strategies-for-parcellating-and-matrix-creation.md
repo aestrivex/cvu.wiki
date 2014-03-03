@@ -11,7 +11,14 @@ What this tutorial will describe is
 * 1. some methods of analyzing data to extract connectivity in the lausanne parcellations from multiple modalities.
 * 2. briefly, the assumptions cvu makes about parcellations and tools for conversion (if you are using your own parcellation).
 
-## Using the lausanne parcellations
+## Using the Lausanne parcellations
+
+There are a few ways I know of to register a parcellation (represented as labels inside an annotation file) to a subject's brain.
+* 1. Morph the parcellation to the subject label-by-label from an average brain such as fsaverage5. Extract the annotation to labels with `mri_annotation2label` and then morph each of the labels individually to your subject's cortical surface with `mri_label2label`. This method is a bit inefficient and requires some simple scripting but it works. Because of its simplicity this is the method I recommend. cvu comes with an annotation of each of the Lausanne parcellations registered to the fsaverage5 brain that you can use.
+* 2. Use a probabilistic atlas to create the label files using `mris_ca_label` and `mris_ca_train`. This is what the connectomemapper does. There is a limit to how many labels can be stored in an atlas, and so the `laus500` parcellation with 998 cortical regions is represented as three atlases. Converting the labels that result from label files to one annotation is slightly problematic because the result has holes in it and needs to be adjusted manually (at least, our lab has not figured out how to do it and connectomemapper ignores this problem by operating on the label files alone). In addition, the probabilistic atlas method takes a long time and does not seem to work any better than morphing from fsaverage5. For these reasons, I do not recommend this method.
+* 3. Recalculate the parcellation from scratch using the methods described in Cammoun et al. 2012. For the Lausanne parcellations, this is unrealistic. For other parcellations that are based on tesselations of icosahedrons, or other similar geometric and not necessarily cytoarchitectonic measures, calculating the parcellation for each subject individually may be more reasonable.
+
+## Using parcellations -- software and concepts
 
 Broadly, as far as the use of parcellations are concerned, there are two broad methods of connectivity calculation, that differ between structural and functional connectivity.
 
@@ -21,7 +28,7 @@ Connectomemapper will natively create labels for the Lausanne parcellation and r
 
 In functional connectivity using EEG, MEG, fMRI, or a variety of other possible methods such as fNIRS, ECoG, and others, there are a variety of statistical methods for examining codependencies and correlations between timeseries. The objective in calculating connectivity for these modalities is to extract the average signal corresponding to the ROIs (typically using surface-based analysis, but voxel-based analysis is also a possibility) and then perform correlational and/or spectral and/or effective connectivity calculations on these timeseries. The choice of calculation is up to you.
 
-There are many tools that will support calculation of connectivity directly from label or annotation files, including `mri_segstats` and `MNE python`.  If you have suggestions for other software packages -- especially those that do functional connectivity in fMRI very easily -- please send them to me and I'll be happy to feature them here.
+There are many tools that will support calculation of connectivity directly from label or annotation files, including `mri_segstats` and `MNE python`.  If you have suggestions for other software packages -- especially those that do (surface-based) functional connectivity in fMRI very easily -- please send them to me and I'll be happy to feature them here.
 
 ## Using your own parcellations
 
