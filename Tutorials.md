@@ -1,4 +1,4 @@
 * [[Getting started]]
 * [[Strategies for parcellating and matrix creation]]
-* [[Creating degenerate annotations]]
+* [[Creating degenerate annotations using UMCD]]
 * [[Sample nonstandard workflow: Colorful ROIs]]
