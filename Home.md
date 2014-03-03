@@ -18,6 +18,7 @@ networks.  The primary developer is Roan LaPlante.  You can contact him at
 * [[Network statistics and modular structure]]
 * [[Scripting]]
 * [[Color editor]]
+* [[Tutorials]]
 * [[Acknowledgments]]
 
 ## Acknowledgments
