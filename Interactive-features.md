@@ -98,3 +98,7 @@ Hovering over a node will cause a tooltip to display with the name of that node.
 ![](http://techhouse.org/~nietzsche/cvu/cvu_if_12.png)
 
 The node names can also be determined by cross-referencing the colors on the circumference with those displayed in the color legend, by clicking on the `Color legend` button (as long as those colors are not currently reflecting module identity or scalar values instead).
+
+#### Panning, Zooming
+
+Matplotlib polar plots really do not support panning or zooming in anything resembling a useful way. This issue runs very deep. Everything about polar plots and polar coordinates would have to be completely rewritten in order to get the behavior I would rather have. This problem would take me months to fix properly.
