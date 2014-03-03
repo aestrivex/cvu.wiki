@@ -2,7 +2,7 @@ The [[UCLA multimodal connectivity database (UMCD)|http://umcd.humanconnectomepr
 
 Like cvu, UMCD represents its connectomes using an NxN connectivity matrix. However instead of providing an annotation or label files to denote the parcels used, UMCD's datasets come with a text file describing the ROI names in order (basically an ordering file as in cvu, except not necessarily compliant with [[cvu's rules about handling hemispheres|Usage details (advanced)#ordering files]]), and an Nx3 matrix describing the ROI centers in XYZ coordinates, in the same order, which is unlike anything in cvu.  In cvu, ROI locations are determined by the parcellation, which indicates their location on the surface which is then extracted.
 
-Determining the ROI locations by allowing the user to specify them as anything is problematic because they may not correspond to the same coordinate space. Instead of allowing this as input, I devised a workflow for dealing with this type of data. The basic idea is to create a "degenerate" annotation which has a bunch of labels at the closest locations possible to the ROIs specified, but most of the annotation remains blank, without any labels assigned.
+Determining the ROI locations by allowing the user to specify them as anything is problematic because they may not correspond to the same coordinate space. Instead of allowing this as input, I devised a workflow for dealing with this type of data. The basic idea is to create a "degenerate" annotation which has a bunch of labels at the closest locations possible to the ROIs specified, but most of the annotation remains blank, without any labels assigned. But besides the label locations and names, the rest of the infomation in the annotation is ignored, so this is good enough to produce a visualization for cvu (see below).
 
 In more detail, the steps required are as follows:
 
@@ -16,6 +16,8 @@ A short python script is provided to do steps 2-4.
 This script, along with a sample dataset collected from UMCD in this way, is provided at `path_to_cvu/docs/tutorials/degenerate_annotation`.  This dataset, along with the rest of the data that I played around with on UMCD, satisfies (1) automatically; the atlas it is defined in is already in anatomical space.
 
 The script requires the (text) file containing ROI coordinates, the (text, non-compliant) ordering file containing ROI names, and the left and right surfaces. It produces a left and right annotation, and a compliant ordering file. The name of the output annotation (to be input into cvu) is `nki`.
+
+Any subject's surface files could be used. The pial surfaces from fsaverage5 that are included with cvu are a good choice.
 
 ```
 #!/usr/bin/env python
@@ -106,5 +108,10 @@ Note that there is a little bit of "magic" in this script to handle ordering fil
 
 
 Notice also that this annotation includes some subcortical ROIs which are displayed on the nearest point on the surface, which this method of creating a degenerate annotation does not discriminate against.
+
+
+Also, don't forget that if you are following this tutorial, you need to move the resulting annotation and surface data into a freesurfer directory hierarchy, with the structure `${SUBJECTS_DIR}/${SUBJECT}/label/*h.nki.annot` and `${SUBJECTS_DIR}/${SUBJECT}/surf/*h.${SURFACE_TYPE}`. You should use the same subject's surfaces that you used to create the degenerate annotation. If you used fsaverage5 surfaces, you can just move the annotations `*h.nki.annot` into `path_to_cvu/cvu/fsavg5/label/`
+
+Here is a visualization of a degenerate annotation. There are two things that distinguish it from a real annotation: the color scheme for the regions, and the subcortical ROIs located on the medial and inferior cortical surface.
 
 ![](http://techhouse.org/~nietzsche/cvu/cvu_tut_ucmd_1.png)
