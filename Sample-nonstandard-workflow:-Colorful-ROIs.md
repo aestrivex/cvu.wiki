@@ -27,8 +27,8 @@ This does not span the entire surface, but it does not matter, cvu will allow su
 
 I loaded these ROIs onto the inflated surface:
 
-![](http://techhouse.org/~nietzsche/cvu_tut_cr_1.png)
-![](http://techhouse.org/~nietzsche/cvu_tut_cr_2.png)
+![](http://techhouse.org/~nietzsche/cvu/cvu_tut_cr_1.png)
+![](http://techhouse.org/~nietzsche/cvu/cvu_tut_cr_2.png)
 
 I wanted each region to be shown on the surface in a different color. It would be possible to do this in a variety of ways -- including by creating a numpy file with the desired scalars and loading them into the dataset.
 
@@ -38,11 +38,11 @@ However, instead I changed the data directly:
 This accesses the scalars on the sample dataset. Specifically, it creates the scalar set called `data`.
 
 I clicked on `Show scalars` and set `data` to show as the surface color:
-![](http://techhouse.org/~nietzsche/cvu_tut_cr_3.png)
+![](http://techhouse.org/~nietzsche/cvu/cvu_tut_cr_3.png)
 
 Then I adjusted the display options to make the visualization more reasonable.
 
-![](http://techhouse.org/~nietzsche/cvu_tut_cr_4.png)
+![](http://techhouse.org/~nietzsche/cvu/cvu_tut_cr_4.png)
 
 At this pointed I started [[scripting]]. I did not use the scripting feature because it wasn't written back then, but that is what I would do now to do this workflow.  Instead at the time I entered my commands in the interactive shell. 
 
@@ -102,10 +102,10 @@ mlab.draw()
 
 The result looks like this, done on a sample subject:
 
-![](http://techhouse.org/~nietzsche/cvu_tut_cr_5.png)
+![](http://techhouse.org/~nietzsche/cvu/cvu_tut_cr_5.png)
 
 If you've done the tutorial on fsaverage5, the result looks like this (The resolution is considerably lower because fsaverage5 is sampled to orders of magnitude fewer vertices than real subjects):
 
-![](http://techhouse.org/~nietzsche/cvu_tut_cr_6.png)
+![](http://techhouse.org/~nietzsche/cvu/cvu_tut_cr_6.png)
 
 cvu might not be the best tool for this job.  But it is the tool I was most familiar with, and I decided to do it in cvu so that I could create a tutorial that exposes some of cvu's internals.
