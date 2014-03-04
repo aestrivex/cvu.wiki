@@ -77,6 +77,7 @@ self.controller.ds_orig.dv_3d.syrf_rh.mlab_source.scalars = new_scalars
 
 At this point, the color scheme is not very good.  I wanted high contrast within my regions, so I manually created the following color table.
 
+```
 l=['#555555','#ffff33','#ff3300','#9933ff','#66ffff','#ffaa00','#339933','#ccff66','#cc99cc','#888888']
 
 from matplotlib.colors import LinearSegmentedColormap
@@ -88,7 +89,6 @@ lt=lm(np.linspace(0.,1.,10),bytes=True)
 
 self.controller.ds_orig.dv_3d.syrf_rh.module_manager.scalar_lut_manager.lut.table=lt
 self.controller.ds_orig.dv_3d.syrf_rh.module_manager.scalar_lut_manager.number_of_colors=10
-
 ```
 
 There was also some minor postprocessing to set the proper viewing angle and background color
