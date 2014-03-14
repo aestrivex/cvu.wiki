@@ -49,7 +49,7 @@ There are two types of ordering files. These are *visualization* ordering files,
 
 **Every entry in a visualization ordering file should correspond either to a label present in the annotation file for the parcellation, or to a known subcortical structure.** If it is anything else, it will be ignored and print a warning to the console (except in quiet mode), unless the entry is the special keyword `delete` in which case no warning will be printed.
 
-Annotation files are specific to a single hemisphere, and have labels with names like `frontalpole_2-lh`. Each label in the annotation that does not correspond to an entry in the visualization ordering file will not be used in the parcellation, and when the annotation is loaded a warning will be printed to the console stating that the label was not used (except in quiet mode).
+Annotation files are specific to a single hemisphere, and have labels with names like `frontalpole_2`.  The inclusion hemisphere in the ordering file is thus needed because many of the labels will overlap (MNE python takes care of this by appending the hemisphere to the label name). Each label in the annotation that does not correspond to an entry in the visualization ordering file will not be used in the parcellation, and when the annotation is loaded a warning will be printed to the console stating that the label was not used (except in quiet mode).
 
 Subcortical structures are specified a little differently. In this case, a segmentation file (located at `${SUBJECTS_DIR}/${SUBJECT}/mri/aseg.mgz` will be used in order to find the locations of the structures. Due to the nature of the segmentation, only certain accepted keywords are considered valid subcortical structures. They are as follows:
 
