@@ -34,9 +34,8 @@ There are many tools that will support calculation of connectivity directly from
 
 ## Using your own parcellations
 
-If you create your own parcellations, there are a few things to keep in mind.
+If you create your own parcellations, there are a few things that you probably weren't going to try anyway to keep in mind.
 
-* GIFTI might support multi-hemisphere parcellations, but cvu does not.
-* Each region in the parcellation has to be `$REGIONNAME-$HEMI` such as `frontalpole_div2-lh`. I think that freesurfer annotations will generally take care of this labeling for you, but GIFTI might not.
-
-In general hemispheres and label names including hemispheres are handled very strictly and slight deviations from format cause things to go awry. Assuming a certain structure for the parcellation drastically simplifies the task of parsing and organizing the parcellations.
+* multi-hemisphere parcellations of any sort are not allowed. I think that it may be possible to represent multi-hemisphere parcellations with GIFTI and I don't know what happens if you tried to save multi-hemisphere data using MNE python (which doesnt use GIFTI). In any case, it won't work.
+* ROI names must be unique. I am pretty sure this is not strictly enforced; annotations will allow you to create any arbitrary sequences of characters as their names and won't mind because the color table entry is what uniquely defines an ROI (using `mri_annotation2label` anyway). But if you do it, CVU won't be happy.
+* Parcellations do not have to have full brain coverage to work in CVU. In fact ROIs can have as few as 1 vertex. The only consequence of this is that projecting values at each ROI onto the surface does not work well. But if the *only* reason for the parcellation to exist is as a visualization tool (rather than as a tool to extract the data), then this is usually ok.
