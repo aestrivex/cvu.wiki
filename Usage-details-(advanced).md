@@ -134,7 +134,7 @@ Note also that closing a window does not cause cvu to lose track of a dataset. Y
 Most of the time individual morphology is not necessary to show in cvu nor is it relevant to visualizing the network. In fact, it can be (slightly) detrimental to performance because the average brain fsaverage5 which is used by default is heavily and has an order of magnitude fewer vertices to encode.  For this reason, unless there is a specific reason to do so, I recommend using fsaverage5 for most network and not
 subject brains.
 
-The one exception, is when you wish to use cvu to visualize tractography. Typically the benefit of doing this as compared to using a more specialized tractogaphy viewer such as TrackVis, is that you can overlay the tractography with abstract connectivity and compare the two in the same visualization. In this case, you will need to use the subject's individual morphology.
+One exception is when you wish to use cvu to visualize tractography. In this case, you will need to use the subject's individual morphology. See [[tractography|Other features#tractography]] for more details.
 
 If you are using a customized parcellation other than the Lausanne parcellations (see [[Strategies for parcellating and matrix creation]]), you might need to morph this parcellation to fsaverage5 using freesurfer, using either a slower process of `mri_label2label` and `mris_label2annotation` or using `mris_ca_label` with the parcellation atlas directly on the fsaverage5 brain. You only have to do this once, but it is a long and annoying process. So, use of individual subject morphology in order to not do that, is also a pretty good reason.
 
