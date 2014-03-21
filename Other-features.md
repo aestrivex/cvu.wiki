@@ -18,3 +18,7 @@ And in addition, a B0 volume (registered to the diffusion space) must be provide
 
 
 A small minority of subjects have completely incorrect registrations and end up with tractography oriented incorrectly. I have not yet figured out why, but you can hit A and rotate the tractography manually (although this is hard, see [[Interactor keypresses|Interactive features#interactor keypresses]]).
+
+###Color
+
+It's possible in principle to add some color to the tractography visualization. Mayavi has a really bad interface to the VTK colors. So far, my attempts to adjust the colors more finely than with colormaps have only been successful, but they are complete hacks to an interface that is not designed to deal with this. In order to do this reasonably, I would probably submit a set of fixes to mayavi which could take some time to sort through because ideally this would be done for many different VTK sources. I think I will try to do this eventually -- and then maybe add some support for tractography coloring in CVU that is not an absurd hack -- but not anytime soon.
