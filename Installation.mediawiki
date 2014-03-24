@@ -1,5 +1,7 @@
 cvu is on pypi (the python packages index).  You can get it with tools such as pip and easy-install.
 
+If you are not using pip or easy-install, you can download the package from pypi or github, and then install it into your home python directory by running `python setup.py install` on the included setup script.
+
 cvu has the following dependencies:
 * numpy/scipy
 * wxpython
