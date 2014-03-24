@@ -21,3 +21,5 @@ To access the sample dataset (more precisely, the dataset shown in the GUI when 
 Many of the scripts in the integration tests simulate as much as possible of menu interactions. However, when writing scripts, it is usually possible to bypass the menu interactions and make calls to the controller and the datasets directly (it should almost never be necessary to access the viewports that those datasets use from the controller).
 
 Here is a brief API of some common interactions, but for more check the integration tests.
+
+[this section is not done]
