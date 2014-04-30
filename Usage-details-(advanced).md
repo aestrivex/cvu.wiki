@@ -125,7 +125,7 @@ Each operation in almost every window operates on a specific dataset. The datase
 
 When you load new parcellations, you have the option to select "new dataset." If you do, a new window will be spawned containing the new dataset and program control will proceed as normally. The program now is keeping track of multiple datasets, and different dialogs should be able to operate on different datasets arbitrarily based on the drop down menus. Each menu keeps track of what dataset it refers to separately, so make sure to adjust these before applying operations (this is quite annoying, and I will definitely try to improve it at some point but it works currently and I have other priorities in development).
 
-I suggest loading data on top of the sample dataset unless you have multiple matrices you would like to specifically visually compare.
+I suggest loading data on top of the sample dataset unless you have multiple matrices you would like to specifically visually compare, because otherwise it is pretty easy to get lost and perform operations on the wrong dataset.
 
 Note also that closing a window does not cause cvu to lose track of a dataset. You can still reopen that dataset in the view manager, and it will pop up in a new window. In order to cause cvu to really forget a dataset, you have to delete it from the view manager.
 
