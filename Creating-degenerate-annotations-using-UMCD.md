@@ -113,8 +113,8 @@ Notice also that this annotation includes some subcortical ROIs which are displa
 Also, don't forget that if you are following this tutorial, you need to move the resulting annotation and surface data into a freesurfer directory hierarchy, with the structure `${SUBJECTS_DIR}/${SUBJECT}/label/*h.nki.annot` and `${SUBJECTS_DIR}/${SUBJECT}/surf/*h.${SURFACE_TYPE}`. You should use the same subject's surfaces that you used to create the degenerate annotation. If you used fsaverage5 surfaces, you can just move the annotations `*h.nki.annot` into `path_to_cvu/cvu/fsavg5/label/`
 
 Here is a visualization of a degenerate annotation. There are three things that distinguish it from a real annotation.
-* The color scheme for the regions is different. 
-* Subcortical ROIs are located on the medial and inferior cortical surface and not under the brain.
+* Subcortical ROIs are ruthlessly moved from volume to surface just like all other ROIs, so they will be shown on the surface (typically the medial and inferior surface) and not in volume.
 * Showing scalar values by coloring patches of the surface will not work.
+* The ordering tends to be random and thus very poor for visualization. This causes the colors used to specify region groups to be quite inconsistent and for the order-dependent plots (matrix, circle) to be uninterpretable (see below). Generating a better ordering can be effective in mitigating this problem.
 
 ![](http://techhouse.org/~nietzsche/cvu/cvu_tut_ucmd_1.png)
