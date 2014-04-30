@@ -1,6 +1,6 @@
 This page is a somewhat disjointed smattering of documentation about how the program runs. Most of the details here document features and design choices for how to do data representation that may not be immediately obvious. Some of these features -- mainly the semantics of ordering files and the handling of max edges and thresholding -- have a considerable effect on the program behavior and performance.
 
-## Command line arguments
+# Command line arguments
 
 In order to display connectivity from your data, cvu requires three things:
 
@@ -83,7 +83,7 @@ This considerable inconvenience aside, there are two very good features about or
 1. You can use the same ordering file for both visualization and matrix order, just to get rid of unwanted regions such as `lh_unknown` from Freesurfer's aparc or the lausanne parcellations that are automatically inserted into the matrix by tools that operate on annotations (such as `mri_segstats`).
 2. You can create a matrix in a convenient order to compute (such as alphabetical order), but display the data in a more principled order that has something to do with the spatial organization and/or other properties of the ROIs themselves. cvu comes with adaptations of the lausanne and Freesurfer aparc organized into "cmp order." This order is named after the connectomemapper, which uses a principled ordering that starts at frontal pole, and proceeds to wrap around the brain in a circle, proceeding to motor cortex, parietal cortex, occipital areas, and temporal areas before finishing near temporal pole. This is not necessarily the best ordering, but it is a start (see the tutorial in [[Getting started]] for a demonstration).
 
-## max-edges and thresholds
+# max-edges and thresholds
 
 A little bit of explanation is required to understand the purpose of the 
 `max edges` option, which can be specified on the command line or upon loading an adjacency matrix from within the GUI.
@@ -138,7 +138,7 @@ One exception is when you wish to use cvu to visualize tractography. In this cas
 
 If you are using a customized parcellation other than the Lausanne parcellations (see [[Strategies for parcellating and matrix creation]]), you might need to morph this parcellation to fsaverage5 using freesurfer, using either a slower process of `mri_label2label` and `mris_label2annotation` or using `mris_ca_label` with the parcellation atlas directly on the fsaverage5 brain. You only have to do this once, but it is a long and annoying process. So, use of individual subject morphology in order to not do that, is also a pretty good reason.
 
-## circle plot labels
+# circle plot labels
 
 The circle plot needs to be readable. In high resolution parcellations, the default behavior was to display all labels which caused the labels to be anything but readable. As such, cvu uses a very complex algorithm to omit many labels from the plot in order to ensure readability of certain labels and to try to annotate many important regions. Most of the time this is completely automated, and will not require any input from the user or cause any problems -- you probably won't notice anything other than that the circle plot is nice and awesome and the labels can be read, yay!
 
