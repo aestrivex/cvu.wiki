@@ -12,6 +12,7 @@ networks.  The primary developer is Roan LaPlante.  You can contact him at
 * [[Getting Started]]
 * [[Strategies for parcellating and matrix creation]]
 * [[Usage details (advanced)]]
+* [[Concepts]]
 * [[Interactive features]]
 * [[Other features]]
 * [[Options]]
