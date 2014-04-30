@@ -22,12 +22,13 @@ In addition, you need one piece of information in order to bridge together the p
 * An ordering file is a text file whose entries correspond to region names. These region names are stored in the parcellation file, but not in the matrix file. Basically, the ordering file tells the parcellation what order the ROIs (the rows and columns of the matrix) refer to.
 
 An ordering file looks something like this
-`lh_frontalpole
- lh_parstriangularis
- lh_superiorfrontal
- delete
- lh_anteriorcingulate
- ...`
+```lh_frontalpole
+lh_parstriangularis
+lh_superiorfrontal
+delete
+lh_anteriorcingulate\n
+...
+```
 
 The `delete` keyword has a special meaning, which we will see later.
 
