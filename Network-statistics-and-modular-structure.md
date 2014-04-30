@@ -29,3 +29,47 @@ For this reason, network statistics -- both modules and scalars can additionally
 The process to do this is almost identical to that of loading an NxN adjacency matrix, except the scalar values are size Nx1 and not NxN. The ordering file specifies the ordering of nodes in the scalar matrix, and if no ordering file is specified then the scalar matrix is assumed to already be in the same order as the parcellation (for more information see [[ordering files|Concepts#ordering files]])
 
 If the measure is a scalar, you will need to give it a name. The reason why will be shown shortly.
+
+### Viewing scalars
+
+If you click on `show scalars`, you will see something like this:
+
+![](http://techhouse.org/~nietzsche/cvu/cvu_stat_4.png)
+
+For each of five possible visualizations of the scalar values, you will see a choice of what scalar to place on that visualization, or None to not use that method of conveying scalars.
+
+The scalars are populated from both the scalar statistics that have been calculated, and any scalars that have been loaded. So in the above dialog, `clustering coefficient`, `average strength`, `eigenvector centrality` and `binary k-core` are measures that are calculated natively in cvu using bctpy. `arbitrary scalar quantity` is a Nx1 matrix (in this case, containing random numbers) that I created using a random number generator in python and loaded into the program.
+
+The reason why it is necessary to name your scalars when loading them is that any entries in this dialog use their name as the key. So if you loaded a new set of scalars and used the name `clustering coefficient`, the old scalars for under that name would be replaced.
+
+Four of the five loci of scalar visualization are shown below:
+
+![](http://techhouse.org/~nietzsche/cvu/cvu_stat_5.png)
+
+No scalars were projected onto the surface. Projecting the scalar values onto a transparent glass surface is not generally very useful.
+
+### Module visualization
+
+There are two modes of module visualization. These are, viewing all modules, and viewing one module. They are shown side by side:
+
+![](http://techhouse.org/~nietzsche/cvu/cvu_stat_3.png)
+
+Hopefully, this is fairly self-explanatory: you click on `view modules`, and it pops up a box that allows you to pick either all modules or one. But there are some interesting tidbits. In the [[options]], you can specify an important option viewing a single module -- you can examine intramodular (within-module) connectivity within a single module, intermodular (between-module) connectivity, or both.
+
+The colors chosen when viewing all modules are randomly chosen from a set of approximately 20 colors (more intermediate colors are randomly generated if the number of modules is greater than 20). You can repeatedly view all modules in order to get a better color scheme, until you are satisfied. There will probably be some functionality to adjust the colors in this mode more finely at some point.
+
+### Graph stats panel
+
+If you click on the `show statistics` button, you will see a panel that looks like this.
+
+![](http://techhouse.org/~nietzsche/cvu/cvu_stat_6.png)
+
+I think this panel is not very useful. It would be more useful even to have an actual useful spreadsheet. Traitsui doesn't make that as easy as it might be if I were doing more of the interfaces myself. I might try make it into something more useful, even if it is just exporting an actual spreadsheet.
+
+### Implementation detail
+
+This section is important mostly for purposes of [[scripting]].
+
+Each dataset has a unique set of scalars, modules, and statistics. Critically, the scalars shown in the scalar view window are held in a different data structure (`dataset.node_scalars`) than those shown in the stats panel (`dataset.graph_stats`). Whenever statistics are calculated natively in bctpy, those statistics are saved immediately to `graph_stats`, and then each measure is saved to a python dictionary (a hash table, with no type restrictions). When measures are loaded directly, they bypass `graph_stats` and are inserted directly into the dictionary. This reflects my desire to see the graph panel as a window to navigate an automatically generated set of statistics, not as a viewer to interpret any and all statistics (at which it would do a very bad job anyway).
+
+This also means that name collisions can happen in `node_scalars`. They can also *not happen.* One statistic that takes a long time (a few minutes) to calculate is the local efficiency. If you calculate the local efficiency in one subject, and then turn it off to not reproduce it while calculating some other measures, it will still be there.
