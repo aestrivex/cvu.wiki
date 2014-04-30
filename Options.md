@@ -7,10 +7,10 @@ This page will describe the options listed in the various menus -- mostly the op
 Specifies whether the threshold is currently proportional or absolute.
 
 ######Propotional threshold
-The current value of a proportional threshold. Only enabled if current threshold type is proportional.
+The current value of a proportional threshold. Only enabled if current threshold type is proportional. A threshold of .95 means that the lower 95% of connections (including zeros) are discarded, and the top 5% are retained.
 
 ######Absolute threshold
-The current value of an absolute threshold. Only enabled if threshold type is absolute.
+The current value of an absolute threshold. Only enabled if threshold type is absolute. A threshold of .95 means that all connections with value lower than .95 are discarded, and all others are retained.
 
 ######Module connection style
 When viewing a single module, restricts the connections shown on the 3D brain and circle views to only intramodular connections (connections with both ends in the specified module), intermodular connections (connections with exactly one end in the specified module), or both. Has no effect outside of viewing single modules.
