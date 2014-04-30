@@ -46,7 +46,7 @@ This considerable inconvenience aside, there are two very good features about or
 1. You can use the same ordering file for both visualization and matrix order, just to get rid of unwanted regions such as `lh_unknown` from Freesurfer's aparc or the lausanne parcellations that are automatically inserted into the matrix by tools that operate on annotations (such as `mri_segstats`).
 2. You can create a matrix in a convenient order to compute (such as alphabetical order), but display the data in a more principled order that has something to do with the spatial organization and/or other properties of the ROIs themselves. cvu comes with adaptations of the lausanne and Freesurfer aparc organized into "cmp order." This order is named after the connectomemapper, which uses a principled ordering that starts at frontal pole, and proceeds to wrap around the brain in a circle, proceeding to motor cortex, parietal cortex, occipital areas, and temporal areas before finishing near temporal pole. This is not necessarily the best ordering, but it is a start (see the tutorial in [[Getting started]] for a demonstration).
 
-## Datasets and View manager
+# Datasets and View manager
 
 cvu is divided into multiple ''datasets.'' A dataset consists of a parcellation, a matrix, and all the settings and metadata that apply to the current visualizations described by that dataset. When the program starts, only one dataset is shown.  It is called `sample data`. This is true even if command line arguments were used to load some data other than the sample data upon loading the program.
 
@@ -60,7 +60,7 @@ Note also that closing a window does not cause cvu to lose track of a dataset. Y
 
 
 
-## fsaverage5 or subject-specific morphology?
+# fsaverage5 or subject-specific morphology?
 
 Most of the time individual morphology is not necessary to show in cvu nor is it relevant to visualizing the network. In fact, it can be (slightly) detrimental to performance because the average brain fsaverage5 which is used by default is heavily and has an order of magnitude fewer vertices to encode.  For this reason, unless there is a specific reason to do so, I recommend using fsaverage5 for most network and not
 subject brains.
