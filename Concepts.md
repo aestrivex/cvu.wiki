@@ -21,9 +21,9 @@ Subcortical structures are specified a little differently. In this case, a segme
 * `thalamus`
 * `caudate`
 * `putamen`
-* `pallidum` or `globus pallidus`
+* `pallidum` or `globus_pallidus`
 * `insula`
-* `nucleus accumbens` or `accumbens` or `accumbens_area`
+* `nucleus_accumbens` or `accumbens` or `accumbens_area`
 
 These keywords will *automatically* be translated into subcortical structures when they appear in a visualization ordering file. If the segmentation file does not exist and one of these structures is specified in the visualization ordering, the operation will return an error.
 
