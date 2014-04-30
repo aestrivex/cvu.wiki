@@ -79,7 +79,7 @@ However, there is a situation in which this is a serious problem: suppose that y
 
 In this case, you can specify a number of labels that need to be included in the plot. These labels are *stems* of the region names -- for instance, a label name in the ordeing file might be `rh_superiorfrontal6`, but only `rh_superiorfrontal` would appear on the circle plot. This is mostly a manual task -- it is not sanitized and it is required to spell the label stems exactly as they are written in the ordering file. These labels all have to be specified at the time when the matrix is loaded. The relevant part of the "load adjmat" dialog is shown here:
 
-![](http://techhouse.org/~nietzsche/cvu/cvu_ud_1.png)
+![](http://techhouse.org/~nietzsche/cvu/cvu_ud_1.png_test)
 
 cvu guarantees that any labels you specify here will be included in the plot, possibly at the expense of other labels that have not been specified. It is possible in principle to overspecify -- imagine the extreme case where you required every label in the parcellation to be included for a high resolution parcellation. If this happens, cvu will crash and tell you that it could not find a suitable arrangement including all the labels you asked for. This is uncommon.
 
