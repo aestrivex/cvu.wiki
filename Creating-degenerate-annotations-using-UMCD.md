@@ -117,4 +117,4 @@ Here is a visualization of a degenerate annotation. There are three things that 
 * Showing scalar values by coloring patches of the surface will not work.
 * The ordering tends to be random and thus very poor for visualization. This causes the colors used to specify region groups to be quite inconsistent and for the order-dependent plots (matrix, circle) to be uninterpretable (see below). Generating a better ordering can be effective in mitigating this problem.
 
-![](http://techhouse.org/~nietzsche/cvu/cvu_tut_ucmd_1.png)
+![](http://techhouse.org/~nietzsche/cvu/cvu_tut_umcd_1.png)
