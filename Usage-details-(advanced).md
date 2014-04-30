@@ -81,6 +81,11 @@ In this case, you can specify a number of labels that need to be included in the
 
 ![](http://techhouse.org/~nietzsche/cvu/cvu_ud_1.png)
 
-cvu guarantees that any labels you specify here will be included in the plot, possibly at the expense of other labels that have not been specified. It is possible in principle to overspecify -- imagine the extreme case where you required every label in the parcellation to be included for a high resolution parcellation. If this happens, cvu will crash and tell you that it could not find a suitable arrangement including all the labels you asked for. This has never happened to me except when I was explicitly testing this functionality. If you legitimately run into this problem without trying to, please let me know, because I will be stunned.
+cvu guarantees that any labels you specify here will be included in the plot, possibly at the expense of other labels that have not been specified. It is possible in principle to overspecify -- imagine the extreme case where you required every label in the parcellation to be included for a high resolution parcellation. If this happens, cvu will crash and tell you that it could not find a suitable arrangement including all the labels you asked for. This is uncommon.
+
+If the box "Show only labels listed here" is checked, then no labels will be shown except for those listed in the box.
 
 Regardless of which labels are omitted from the plot, they can always be seen by mousing over a region which will display a tooltip with the label.
+
+The user should also be wary that the size of the labels is increased when only specific labels are specified. In practice, when my colleagues and I have had to create images with custom labels, the plots in cvu did not offer enough flexibility to make legible annotations. Consequently, our workflow consisted of, checking the box to suppress all of the labels and just return a plot with no labels, and adding in the
+supra-ordinate labels we wanted (e.g., `parietal`) using an image manipulation program of choice such as GIMP or photoshop.
