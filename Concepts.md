@@ -56,7 +56,7 @@ When you load new parcellations, you have the option to select "new dataset." If
 
 I suggest loading data on top of the sample dataset unless you have multiple matrices you would like to specifically visually compare, because otherwise it is pretty easy to get lost and perform operations on the wrong dataset.
 
-Note also that closing a window does not cause cvu to lose track of a dataset. You can still reopen that dataset in the view manager, and it will pop up in a new window. In order to cause cvu to really forget a dataset, you have to delete it from the view manager.
+Note also that closing a window does not cause cvu to lose track of a dataset. You can still reopen that dataset in the view manager, and it will pop up in a new window. In order to cause cvu to really forget a dataset, you have to delete it from the view manager (or quit the program).
 
 
 
