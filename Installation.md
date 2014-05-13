@@ -1,6 +1,6 @@
 cvu is hosted on pypi (the python packages index) and github.
 
-## Dependencies
+### Dependencies
 
 cvu has the following dependencies:
 * numpy/scipy
@@ -19,7 +19,7 @@ If you have not selected a python scientific python distribution and want to pic
 
 bctpy and mne-python are more specialized tools that do not come with typical scientific python distributions and you may have to install them yourself. mne and bctpy can be easily installed by using easy-install or pip (`pip install mne`; `pip install bctpy`).
 
-## Distibution
+### Distribution
 
 You can download cvu with tools such as pip and easy-install. However, these tools only install the package into your python installation, and not the accompanying launcher or installer scripts. Installing cvu in this way does allow you to use the library in your python installation, for instance `from cvu import preprocessing`. However, cvu's [[scripting]] features were not designed to be used in this way; cvu was designed to be a standalone application and not a library.
 
