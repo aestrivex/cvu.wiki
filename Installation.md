@@ -21,8 +21,13 @@ bctpy and mne-python are more specialized tools that do not come with typical sc
 
 ### Distribution
 
-You can download cvu with tools such as pip and easy-install. However, these tools only install the package into your python installation, and not the accompanying launcher or installer scripts. Installing cvu in this way does allow you to use the library in your python installation, for instance `from cvu import preprocessing`. However, cvu's [[scripting]] features were not designed to be used in this way; cvu was designed to be a standalone application and not a library.
+You can download cvu with tools such as pip and easy-install. These tools will install the package into your python installation. Equivalently, you can download the source (which is in pure python) and run the setup script (i.e. `python setup.py install`) On UNIX systems, this will create a scripts directory which will be added to your `$PATH`. You can execute the command `cvu` in a terminal. Note that if you do not want to install the package to your python installation (perhaps because your python installation is shared and you do not have permissions), as long as you have the requisite libraries in your python distribution cvu will work just fine when distributed as a "dumb" installation (because it is pure python) where the launcher is executed directly from your home directory or somewhere else.
 
-An alternative acquisition method is to download the (source) package from pypi, and then run the launcher script `run` from the directory, using your scientific python distribution of choice. This does not need to be done inside the python installation and no compilation is necessary.
+On windows, the launcher script is instead added to the scripts directory of your python installation, which is considerably less useful. I am looking into providing a Windows installer to facilitate installation on Windows.
 
-In the near future, I will look into providing cross-platform installers to facilitate this process considerably, especially on windows and OS X.
+##### Troubleshooting
+
+If on OS X, you receive a message about "cannot find the screen, use pythonw", then in spite of my efforts to fix this, you can do one of several things:
+* Download the development version from github.
+* Navigate to the cvu directory in your python installation, and edit the launcher script to use pythonw instead of python
+* Navigate to the cvu directory in your python installation, and invoke cvu by calling `pythonw main.py`. Automated scripting and command line arguments will not work.
