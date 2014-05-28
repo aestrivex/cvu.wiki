@@ -16,14 +16,14 @@ Annotation files are specific to a single hemisphere, and have labels with names
 
 Subcortical structures are specified a little differently. In this case, a segmentation file (located at `${SUBJECTS_DIR}/${SUBJECT}/mri/aseg.mgz` will be used in order to find the locations of the structures. Due to the nature of the segmentation, only certain accepted keywords are considered valid subcortical structures. They are as follows:
 
-* `hippocampus`
-* `amygdala`
-* `thalamus`
-* `caudate`
-* `putamen`
-* `pallidum` or `globus_pallidus`
-* `insula`
-* `nucleus_accumbens` or `accumbens` or `accumbens_area`
+* `*h_hippocampus`
+* `*h_amygdala`
+* `*h_thalamus`
+* `*h_caudate`
+* `*h_putamen`
+* `*h_pallidum` or `*h_globus_pallidus`
+* `*h_insula`
+* `*h_nucleus_accumbens` or `*h_accumbens` or `*h_accumbens_area`
 
 These keywords will *automatically* be translated into subcortical structures when they appear in a visualization ordering file. If the segmentation file does not exist and one of these structures is specified in the visualization ordering, the operation will return an error.
 
