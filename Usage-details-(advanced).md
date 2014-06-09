@@ -81,11 +81,14 @@ In this case, you can specify a number of labels that need to be included in the
 
 ![](http://techhouse.org/~nietzsche/cvu/cvu_ud_1.png)
 
-cvu guarantees that any labels you specify here will be included in the plot, possibly at the expense of other labels that have not been specified. It is possible in principle to overspecify -- imagine the extreme case where you required every label in the parcellation to be included for a high resolution parcellation. If this happens, cvu will crash and tell you that it could not find a suitable arrangement including all the labels you asked for. This is uncommon.
+cvu guarantees that any labels you specify here will be included in the plot, possibly at the expense of other labels that have not been specified. It is possible in principle to overspecify -- imagine the extreme case where you required every label in the parcellation to be included for a high resolution parcellation. If this happens, cvu will terminate the operation and tell you that it could not find a suitable arrangement including all the labels you asked for. This is uncommon.
 
-If the box "Show only labels listed here" is checked, then no labels will be shown except for those listed in the box.
+If the box "Show only labels listed here" is checked, then no labels will be shown except for those listed in the box. If there are no labels listed in the box, this option has no effect.
 
 Regardless of which labels are omitted from the plot, they can always be seen by mousing over a region which will display a tooltip with the label.
 
-The user should also be wary that the size of the labels is increased when only specific labels are specified. In practice, when my colleagues and I have had to create images with custom labels, the plots in cvu did not offer enough flexibility to make legible annotations. Consequently, our workflow consisted of, checking the box to suppress all of the labels and just return a plot with no labels, and adding in the
-supra-ordinate labels we wanted (e.g., `parietal`) using an image manipulation program of choice such as GIMP or photoshop.
+The user should also be wary that the size of the labels is increased when only specific labels are specified.
+
+In practice, when my colleagues and I have had to create images with custom labels, the plots in cvu did not offer enough flexibility to make legible annotations. Consequently, I have not put great effort into improving the manual detection of labels since then. Our workflow consists, checking the box to suppress all of the labels, entering a single random label to return a plot with few labels, and doing the labeling we wanted (and deleting the single random label) as an image postprocessing step using an image manipulation program of choice such as GIMP. Typically, this is because even if cvu were more flexible about labels, we wanted to generate superordinate labels such as "superior parietal" which were not in the parcellation at all.
+
+Interested users should also examine the similar circle plot functionality in MNE python, which has a range of visual customizations that may be of interest when producing figures.
