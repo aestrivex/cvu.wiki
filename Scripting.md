@@ -5,24 +5,10 @@ Open a cvu instance and type in the command:
 You've just changed the color scheme of the connections shown on the glass brain. This is the essence of scripting in cvu -- using the power of code to do things for you quickly, without navigating through menus.
 
 
-Be warned, that scripting in CVU is a bit bumpy as of now.
+In addition to doing interactive scripting inside the program shell, you can additionally write scripts beforehand to set up an interactive scene and/or produce figures in batch. To do this, you can invoke CVU with the `--script` command line argument, as in `./run --script path/to/script.txt`. You can also call the script directly in CVU's python shell, by typing `script('path/to/script.txt')`.
 
+(Note that both modes of batch scripting execute scripts by `eval`ing the contents of the file they are provided with `path/to/cvu/cvu` as the default working directory. This means that scripts will always run in the context of the `CVUGui` object and have access to program internals. Consequently, it also means that the scripting features can do anything a python process can do and offer no security whatsoever. Incorrectly written scripts will typically dump their errors to console.)
 
-### Some technical details
-
-cvu is highly scriptable. cvu has two types of scripting modes, interactive scripting and automated scripting. In interactive scripting, the user interactively types into the in-program shell. In automated scripting, the user prepares a series of commands for cvu to run as soon as it finishes loading, which are then executed. For examples of automated scripts, see the examples at the bottom of this page.
-
-In both scripting modes, scripts execute in the context of the `CVUGui` object, which is a `HasTraits` that
-comprises the main program's `View` object. You can access the program internals -- all runtime attributes -- using scripting. 
-
-
-You can use automated scripting in either of two ways. You can execute automated scripting interactively, by typing `script('path/to/script.txt')` in the shell. Or, you can pass the script as a command line argument `cvu --script /path/to/script.txt`
-
-
-Keep in mind that in the scripting environment, the default working directory is `/path/to/cvu/cvu` (which allows SUBJECTS_DIR to sometimes be listed as `.`).
-
-
-Also keep in mind that there is no security in scripting mode. In pythonic style, scripts are allowed to mess with any part of the program internals. You could also write a script that uses `os.system` or `subprocess.Popen` to run any other arbitrary program. Additionally, incorrectly written scripts will typically just fail and print out their error messages to the console.
 
 
 ### Design
