@@ -1,7 +1,19 @@
+Open a cvu instance and type in the command:
+
+`self.controller.ds_orig.opts.activation_map.cmap='autumn'`
+
+You've just changed the color scheme of the connections shown on the glass brain. This is the essence of scripting in cvu -- using the power of code to do things for you quickly, without navigating through menus.
+
+
+Be warned, that scripting in CVU is a bit bumpy as of now.
+
+
+### Some technical details
+
 cvu is highly scriptable. cvu has two types of scripting modes, interactive scripting and automated scripting. In interactive scripting, the user interactively types into the in-program shell. In automated scripting, the user prepares a series of commands for cvu to run as soon as it finishes loading, which are then executed. For examples of automated scripts, see the examples at the bottom of this page.
 
 In both scripting modes, scripts execute in the context of the `CVUGui` object, which is a `HasTraits` that
-comprises the main programs `View` object. You can access the program internals -- all runtime attributes -- using scripting. For instance, `print self` returns a <CVUGui> object, and executing `self.controller.ds_orig.dv_3d.vectors.module_manager.scalar_lut_manager.lut_mode='autumn'` changes the color scheme of the connections shown.
+comprises the main program's `View` object. You can access the program internals -- all runtime attributes -- using scripting. 
 
 
 You can use automated scripting in either of two ways. You can execute automated scripting interactively, by typing `script('path/to/script.txt')` in the shell. Or, you can pass the script as a command line argument `cvu --script /path/to/script.txt`
