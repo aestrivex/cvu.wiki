@@ -34,6 +34,16 @@ underlying visualizations, especially in the 3D mayavi scene. Here is a brief de
 * `dv_circ.circ` is a matplotlib/pylab figure
 * `dv_circ.circ_data` is a list of matplotlib Patches. The first min(n*(n-1)/2, max_edges) patches represent connections, while the last n patches represent the nodes of the network.
 
+### Scripting helpers
+
+There are two helper functions in the global namespace designed to facilitate scripting:
+
+* `load_parc` -- Loads a parcellation, providing the same functionality as if you clicked the load parcellation button. Takes the parcellation name, ordering file, and subject morphology (which defaults to fsaverage5) as arguments. Instead of providing a file, the ordering can be provided as a list of python strings. Can optionally create a new dataset which is shown in a new window, or use an existing window (i.e., reuse an existing dataset) instead.
+
+* `load_adj` -- Loads an adjacency matrix, taking the dataset and optionally an ordering as arguments. The matrix can optionally be specified as a well-formed numpy matrix instead of a matrix file and the ordering can optionally be specified as a list of python strings.
+
+See the docstrings for these functions.
+
 ### Examples of automated scripts
 
 The integration tests included in the development version of cvu make use of the automated scripting mode. Many of these tests simulate many menu interactions in order to test the GUIs -- that is, directly inserting information into the GUI and asking the GUI events like button presses. However, it is usually possible to bypass the menu interactions and make calls to the controller and the datasets directly (it should almost never be necessary to access the viewports that those datasets use from the controller).
