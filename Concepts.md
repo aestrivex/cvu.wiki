@@ -1,7 +1,5 @@
 # ordering files
 
-# Ordering files
-
 See main article at [[Ordering files]]
 
 # Datasets and View manager
