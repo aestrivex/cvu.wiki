@@ -143,7 +143,7 @@ Here is a visualization of a degenerate annotation.
  Notice a few things:
 * Subcortical ROIs are shown on the nearest point on the surface.
 * Showing scalar values by coloring patches of the surface will not work, because the annotation only has a single vertex assigned to each label.
-* The ordering chosen for this visualization -- which is the order of items in the matrix -- is really terrible.
+* The ordering chosen for this visualization -- which is the order of items in the matrix -- is really terrible. I'm not sure why this odd ordering was chosen -- it is probably the result of a random hash function that happens to not affect UMCD's visualizations.
 
 Shown below are two improved orderings:
 
