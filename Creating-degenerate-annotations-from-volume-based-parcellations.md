@@ -1,0 +1,155 @@
+One limitation of CVU is that it inherently assumes a surface-based parcellation. In fMRI data, however, often volume-based atlases are used. Generally, doing analysis in volume is undesirable and surface-based analyses are generally superior. However, CVU is adaptable to this type of data, with some work.
+
+
+The [[UCLA multimodal connectivity database (UMCD)|http://umcd.humanconnectomeproject.org/]] is a very cool thing. It is a database where the processed adjacency matrices for a variety of multi-modal connectomics studies are available for anyone to download. The database can produce embedded network visualizations using mayavi, although cvu's visualizations have more features. All of the data available on the UMCD does, however, use volumetric parcellations.
+
+Like cvu, UMCD represents its connectomes using an NxN connectivity matrix. However instead of providing an annotation or label files to denote the parcels used, UMCD's datasets come with a text file describing the ROI names in order (basically an ordering file as in cvu, except not necessarily compliant with [[cvu's rules about handling hemispheres|Concepts#ordering files]]), and an Nx3 matrix describing the ROI centers in XYZ coordinates, in the same order, which is unlike anything in cvu. In cvu, ROI locations are determined by the average of surface coordinates over the surface parcellation.
+
+The simplest possible solution is to allow the user to specify ROI coordinates as literally anything. However, this solution is problematic because they may not correspond to the same coordinate space as the surface and so the resulting visualization may be grossly disproportionate or misaligned. Instead, the recommended workflow is to create a "degenerate" annotation which creates a parcellation with each volume-based ROI in its corresponding surface coordinates. The resulting annotation is mostly blank, but assigns individual vertices to regions at the best fit locations.
+
+In more detail, the steps required are as follows:
+
+* 1. If the ROI centroids are in some arbitrary coordinate space the user needs to transform them into the anatomical space.
+* 2. For each node, create a label file with exactly one vertex corresponding to a point at the minimum distance on the label from the ROI centroid.
+* 3. Create an annotation based on these labels.
+* 4. Create an ordering file based on these parcellations. This is the most tricky step as cvu has a number of rules about parsing ordering files.
+
+
+A short python script is provided below to do steps 2-4. (This script depends on MNE python).
+
+
+This tutorial will (loosely) walk through the steps to do this for a sample study. The study used is the `NKI rockland` study from the UMCD which you can download [[here|http://umcd.humanconnectomeproject.org/umcd/default/browse_studies]].
+
+Extract this study somewhere and then create a local subjects directory. The directory should look like this
+```
+somewhere/
+↳ NKI_fc_avg_connectivity_matrix_file.txt
+↳ NKI_fc_avg_region_names_abbrev_file.txt
+↳ NKI_fc_avg_region_names_full_file.txt
+↳ NKI_fc_avg_region_xyz_centers_file.txt
+↳ <lots of other study-specific files that are not currently of interest> ...
+↳ fsavg5
+  ↳ label/
+  ↳ surf/
+    ↳ lh.pial
+    ↳ rh.pial
+```
+
+Symlink the surfaces `lh.pial` and `rh.pial` to the surfaces provided with cvu at `path/to/cvu/cvu/fsavg5/surf/*`. You will put annotation files (called `*h.nki.annot`) in the `label` directory.
+
+
+Here is the script which does the bulk of the work.
+
+```
+#!/usr/bin/env python
+
+import numpy as np
+import mne
+
+names_file='NKI_fc_avg_region_names_full_file.txt'
+centers_file='NKI_fc_avg_region_xyz_centers_file.txt'
+surface='pial'
+
+new_names_file='nki_region_names_fix.txt'
+annot_name='nki'
+
+
+names=[]
+
+with open(names_file,'r') as fd:
+	for ln in fd:
+		names.append(ln.strip())
+
+centers=np.loadtxt(centers_file)
+
+lhsurf=mne.read_surface('lh.%s'%surface)
+rhsurf=mne.read_surface('rh.%s'%surface)
+
+labs_lh=[]
+labs_rh=[]
+region_nums={}
+
+with open(new_names_file,'w') as fd:
+	#find correct number for this label
+	for i,(c,n) in enumerate(zip(centers,names)):
+		if n in region_nums:
+			nr=region_nums[n]+1
+		else:
+			nr=1
+		region_nums[n]=nr
+
+		if n[0]=='L':
+			hemi='lh'	
+			#name=n[5:]
+			surf=lhsurf[0]
+		elif n[0]=='R':
+			hemi='rh'
+			#name=n[6:]
+			surf=rhsurf[0]
+		else:
+			fd.write('delete\n')
+			continue
+
+		#create unique entry in new names file
+		name=('%s_%i'%(n,nr)).strip().replace(' ','_').lower()
+		fd.write('%s_%s\n'%(hemi,name))
+
+		#find closest vertex
+		closest_vertex=-1
+		dist=np.inf
+		nr_collisions=2
+		for i,v in enumerate(surf):
+			vert_dist=np.linalg.norm(v-c)
+			if vert_dist<dist:
+				dist=vert_dist
+				closest_vertex=i
+			
+			if vert_dist==dist:
+				if np.random.random() < 1./nr_collisions:
+					dist=vert_dist
+					closest_vertex=i
+				nr_collisions+=1
+
+		#create label file with 1 vertex at closest vertex
+		lab = mne.Label(vertices=(closest_vertex,),pos=c.reshape(1,3),hemi=hemi,
+			name=name)
+		if hemi=='lh':
+			labs_lh.append(lab)
+		else:
+			labs_rh.append(lab)
+
+mne.parc_from_labels(labs_lh, None, annot_fname='fsavg5/label/lh.%s.annot'%annot_name,
+	overwrite=True)
+mne.parc_from_labels(labs_rh, None, annot_fname='fsavg5/label/rh.%s.annot'%annot_name,
+	overwrite=True)
+```
+
+
+Note that there is a little bit of "magic" in this script to handle ordering files. Specifically, it assumes that every ROI in the noncompliant ordering file starts with "L","l","R", or "r". This is true of the sample nki data but obviously isn't true of every dataset in general.
+
+
+This annotation includes some subcortical ROIs which are displayed on the nearest point on the surface, instead of in volume. Most of the subcortical ROIs could alternately be omitted from the parcellation and then they would show up as normal subcortical ROIs. There are two problems:
+
+1. These ROIs would have to be manually hardcoded to not behave like other ROIs when creating the parcellation
+2. Any ROIs with multiple entries (i.e., in the sample the thalamus is divided into `thalamus_1` and `thalamus_2`) would not be supported this way.
+
+
+
+
+Here is a visualization of a degenerate annotation.
+
+![](http://techhouse.org/~nietzsche/cvu/cvu_tut_umcd_1.png)
+
+ Notice a few things:
+* Subcortical ROIs are shown on the nearest point on the surface.
+* Showing scalar values by coloring patches of the surface will not work, because the annotation only has a single vertex assigned to each label.
+* The ordering chosen for this visualization -- which is the order of items in the matrix -- is really terrible.
+
+Shown below are two improved orderings:
+
+![](http://techhouse.org/~nietzsche/cvu/cvu_tut_umcd_2.png)
+![](http://techhouse.org/~nietzsche/cvu/cvu_tut_umcd_3.png)
+
+In the top plot, the items in the matrix are alphabetized. Perhaps counterintuitively, the alphabetic strategy yields a much, much better ordering than a random ordering. The reason for this is that ROIs have a much higher than random chance of having high connectivity with alphabetically nearby ROIs, especially if there are many ROI names of the type `superior_frontal_6`, `superior_frontal_7`, etc.
+
+Below that is an even better ordering, which was made by manually (and subjectively) adjusting the order so that the order of ROIs roughly follows a semicircular pattern beginning at the frontal pole, wrapping around  the parietal and occipital cortices, and then ending at the temporal pole. The ordering is clearly better than the alphabetic choice (there is less background noise because more short range connections are clustered together). However, it took me between 30-45 minutes to create this ordering by manual examination and then manually editing the ordering file. So, for many purposes, the alphabetical ordering is probably good enough.
