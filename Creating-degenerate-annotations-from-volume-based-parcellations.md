@@ -136,7 +136,7 @@ This annotation includes some subcortical ROIs which are displayed on the neares
 
 
 
-Here is a visualization of a degenerate annotation.
+Here is a visualization of a degenerate annotation, using the fMRI data from the NKI rockland study averaged across all participants.
 
 ![](http://techhouse.org/~nietzsche/cvu/cvu_tut_umcd_1.png)
 
