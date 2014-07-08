@@ -38,11 +38,133 @@ underlying visualizations, especially in the 3D mayavi scene. Here is a brief de
 
 There are two helper functions in the global namespace designed to facilitate scripting:
 
-* `load_parc` -- Loads a parcellation, providing the same functionality as if you clicked the load parcellation button. Takes the parcellation name, ordering file, and subject morphology (which defaults to fsaverage5) as arguments. Instead of providing a file, the ordering can be provided as a list of python strings. Can optionally create a new dataset which is shown in a new window, or use an existing window (i.e., reuse an existing dataset) instead.
+<dl class="function">
+<dt id="cvu.load_parc">
+<tt class="descclassname">cvu.</tt><tt class="descname">load_parc</tt><big>(</big><em>parcellation</em>, <em>ordering</em>, <em>new_dataset=False</em>, <em>dataset_name=None</em>, <em>dataset=None</em>, <em>subjects_dir='.'</em>, <em>subject='fsavg5'</em>, <em>surface_type='pial'</em><big>)</big><a class="headerlink" href="#cvu.load_parc" title="Permalink to this definition">¶</a></dt>
+<dd><p>Loads a parcellation, either onto a dataset or creating a new dataset.
+This function is a scripting helper. In other words,
+instead of clicking on the GUI or simulating button presses, this
+function is provided for scripting purposes to just simulate the
+process of loading a parcellation.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters :</th><td class="field-body"><p class="first"><strong>parcellation</strong> : str</p>
+<blockquote>
+<div><p>The parcellation name. For instance, if your parcellation&#8217;s annotation
+files are called lh.aparc.annot, the parcellation name is &#8216;aparc&#8217;.
+Similarly if the annotation file is called lh.aparc.gii, enter &#8216;aparc&#8217;.</p>
+</div></blockquote>
+<p><strong>ordering</strong> : str | list(str)</p>
+<blockquote>
+<div><p>The name of a text file containing the parcellation ordering.
+Alternately, a list of label names.</p>
+</div></blockquote>
+<p><strong>new_dataset</strong> : bool</p>
+<blockquote>
+<div><p>If True, spawns a new dataset instead of placing the parcellation on
+an existing dataset. Default value is False.</p>
+</div></blockquote>
+<p><strong>dataset_name</strong> : str | None</p>
+<blockquote>
+<div><p>Required if and only if new_dataset is True.
+If new_dataset is True, specifies the name of the new dataset.
+Otherwise, has no effect.</p>
+</div></blockquote>
+<p><strong>dataset</strong> : instance(cvu.dataset.Dataset) | None</p>
+<blockquote>
+<div><p>Required if and only if new_dataset is False.
+If new_dataset is False, specifies the dataset onto which to load this
+parcellation. If new_dataset is True, has no effect.</p>
+</div></blockquote>
+<p><strong>subjects_dir</strong> : str</p>
+<blockquote>
+<div><p>The superordinate directory used to load the annotation, surface,
+and segmentation files at $SUBJECTS_DIR/$SUBJECT/{surf|label|mri}/* .
+The default value is &#8216;.&#8217;, the current working directory. Under
+normal circumstances this is the working directory relative to cvu&#8217;s
+main.py file, which is /path/to/cvu/cvu.</p>
+</div></blockquote>
+<p><strong>subject</strong> : str</p>
+<blockquote>
+<div><p>The subject name used to load the annotation, surface, and segmentation
+files at $SUBJECTS_DIR/$SUBJECT/{surf|label|mri}/*
+The default value is &#8216;fsavg5&#8217;. Some files for fsavg5 are provided in
+the cvu installation.</p>
+</div></blockquote>
+<p><strong>surface_type</strong> :</p>
+<blockquote>
+<div><p>The surface to load. The default value is &#8216;pial&#8217;.</p>
+</div></blockquote>
+</td>
+</tr>
+<tr class="field-even field"><th class="field-name">Returns :</th><td class="field-body"><p class="first"><strong>dataset</strong> : instance(cvu.dataset.Dataset)</p>
+<blockquote class="last">
+<div><p>The instance of the dataset now holding this parcellation. Helpful
+if new_dataset is True.</p>
+</div></blockquote>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
 
-* `load_adj` -- Loads an adjacency matrix, taking the dataset and optionally an ordering as arguments. The matrix can optionally be specified as a well-formed numpy matrix instead of a matrix file and the ordering can optionally be specified as a list of python strings.
-
-See the docstrings for these functions.
+<dl class="function">
+<dt id="cvu.load_adj">
+<tt class="descclassname">cvu.</tt><tt class="descname">load_adj</tt><big>(</big><em>matrix</em>, <em>dataset</em>, <em>ordering=None</em>, <em>ignore_deletes=False</em>, <em>max_edges=0</em>, <em>field_name=None</em>, <em>required_rois=</em><span class="optional">[</span><span class="optional">]</span>, <em>suppress_extra_rois=False</em><big>)</big><a class="headerlink" href="#cvu.load_adj" title="Permalink to this definition">¶</a></dt>
+<dd><p>Loads a matrix. This function is a scripting helper. In other words,
+instead of clicking on the GUI or simulating button presses, this
+function is provided for scripting purposes to just simulate the
+process of loading a matrix into a dataset.</p>
+<table class="docutils field-list" frame="void" rules="none">
+<col class="field-name" />
+<col class="field-body" />
+<tbody valign="top">
+<tr class="field-odd field"><th class="field-name">Parameters :</th><td class="field-body"><p class="first"><strong>matrix</strong> : str | instance(np.ndarray)</p>
+<blockquote>
+<div><p>Filename of an adjacency matrix in a supported format (numpy, matlab,
+or plaintext). Can also be a numpy matrix.</p>
+</div></blockquote>
+<p><strong>dataset</strong> : None | instance(cvu.dataset.Dataset)</p>
+<blockquote>
+<div><p>The dataset into which to place this adjacency matrix</p>
+</div></blockquote>
+<p><strong>ordering</strong> : None | str | list(str)</p>
+<blockquote>
+<div><p>Filename of an ordering file describing the matrix order. Default
+value is None. If None, matrix is assumed to be in parcellation order.
+Can just be a list of label names.</p>
+</div></blockquote>
+<p><strong>ignore_deletes</strong> : bool</p>
+<blockquote>
+<div><p>If True, &#8216;delete&#8217; entries in the ordering file are ignored.
+Default value is False.</p>
+</div></blockquote>
+<p><strong>max_edges</strong> : int</p>
+<blockquote>
+<div><p>Default 0. Leave as default or see wiki documentation.</p>
+</div></blockquote>
+<p><strong>field_name</strong> : None | str</p>
+<blockquote>
+<div><p>Needed to tell the field name of a matlab matrix. Required for
+matlab matrices, otherwise ignored</p>
+</div></blockquote>
+<p><strong>required_rois</strong> : list(str)</p>
+<blockquote>
+<div><p>A list of ROIs whose labels must be shown in the circle plot.
+The default value is the empty list, signifying no restrictions.</p>
+</div></blockquote>
+<p><strong>suppress_extra_rois</strong> : bool</p>
+<blockquote class="last">
+<div><p>If true, only the ROIs in required_rois are shown on the circle
+plot.</p>
+</div></blockquote>
+</td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
 
 ### Examples of automated scripts
 
@@ -50,4 +172,4 @@ The integration tests included in the development version of cvu make use of the
 
 Most of the following examples come from the integration tests. However, both a menu-intensive and non-menu-intensive version of each script is shown.
 
-[put examples here]
+[put some examples here]
