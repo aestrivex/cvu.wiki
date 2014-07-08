@@ -23,7 +23,7 @@ rh_S_precentral-inf-part
 rh_S_precentral-sup-part
 ```
 
-This does not span the entire surface, but it does not matter, cvu will allow such [[degenerate parcellations|Creating degenerate annotations using UMCD]].
+This does not span the entire surface, but it does not matter, cvu will allow such [[degenerate parcellations|Creating degenerate annotations from volume based parcellations]].
 
 I loaded these ROIs onto the inflated surface:
 
