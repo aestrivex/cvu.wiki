@@ -28,7 +28,7 @@ somewhere/
 ↳ NKI_fc_avg_region_names_full_file.txt
 ↳ NKI_fc_avg_region_xyz_centers_file.txt
 ↳ <lots of other study-specific files that are not currently of interest> ...
-↳ fsavg5
+↳ fsavg5 (you should mkdir this subdirectory)
   ↳ label/
   ↳ surf/
     ↳ lh.pial
