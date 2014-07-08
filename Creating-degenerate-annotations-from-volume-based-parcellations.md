@@ -130,8 +130,8 @@ Note that there is a little bit of "magic" in this script to handle ordering fil
 
 This annotation includes some subcortical ROIs which are displayed on the nearest point on the surface, instead of in volume. Most of the subcortical ROIs could alternately be omitted from the parcellation and then they would show up as normal subcortical ROIs. There are two problems:
 
-1. These ROIs would have to be manually hardcoded to not behave like other ROIs when creating the parcellation
-2. Any ROIs with multiple entries (i.e., in the sample the thalamus is divided into `thalamus_1` and `thalamus_2`) would not be supported this way.
+1. These ROIs would have to be manually hardcoded in the above script to not be added to the surface parcellation.
+2. Any subcortical ROIs with multiple entries (i.e., in the `NKI rockland` study the thalamus is divided into `thalamus_1` and `thalamus_2`) would not be supported this way because this differs from the hardcoded allowed subcortical ROIs in cvu. (i.e, more precisely, cvu does not and cannot know where the divisions of `thalamus_1` and `thalamus_2` by manually examining the segmentation, which is how it tells where to put a subcortical region called `thalamus`).
 
 
 
