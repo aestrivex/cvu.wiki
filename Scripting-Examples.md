@@ -2,6 +2,7 @@ The integration tests included in the development version of cvu make use of the
 
 Most of the following examples come from the integration tests. However, both a menu-intensive and non-menu-intensive version of each script is shown.
 
+#### Load sample data from 3 different modalities
 ###### Load sample data from 3 different modalities (with scripting shortcuts)
 ```
 fmri_ds = load_parc('laus125', 'orders/laus125_cmp.txt', new_dataset=True, 
