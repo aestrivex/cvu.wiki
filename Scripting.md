@@ -126,7 +126,7 @@ process of loading a matrix into a dataset.</p>
 <div><p>Filename of an adjacency matrix in a supported format (numpy, matlab,
 or plaintext). Can also be a numpy matrix.</p>
 </div></blockquote>
-<p><strong>dataset</strong> : None | instance(cvu.dataset.Dataset)</p>
+<p><strong>dataset</strong> : instance(cvu.dataset.Dataset)</p>
 <blockquote>
 <div><p>The dataset into which to place this adjacency matrix</p>
 </div></blockquote>
@@ -172,4 +172,5 @@ The integration tests included in the development version of cvu make use of the
 
 Most of the following examples come from the integration tests. However, both a menu-intensive and non-menu-intensive version of each script is shown.
 
-[put some examples here]
+###### Load sample data from 3 different modalities (with scripting shortcuts)
+###### Load sample data from 3 different modalities (with manual menu interactions)
