@@ -64,7 +64,7 @@ self.adjmat_chooser_window.notify=True
 #load the fMRI data into the fMRI dataset
 self.adjmat_chooser_window._current_dataset_list = [
     self.controller.ds_instances['MEG synchronization likelihood network']] 
-self.adjmat_chooser_window.ctl.adjmat='data/sample_gqi.npy'
+self.adjmat_chooser_window.ctl.adjmat='data/sample_meg.npy'
 #this matrix is in alphabetical ordering so we need to adjust it
 self.adjmat_chooser_window.ctl.adjmat_order='orders/laus125_alph.txt'
 self.adjmat_chooser_window.ctl.ignore_deletes=True
