@@ -70,3 +70,16 @@ self.adjmat_chooser_window.ctl.adjmat_order='orders/laus125_alph.txt'
 self.adjmat_chooser_window.ctl.ignore_deletes=True
 self.adjmat_chooser_window.notify=True
 ```
+#### Load sample fMRI data and change color scheme
+```
+self.controller.ds_orig.opts.default_map.cmap='bone'
+self.controller.ds_orig.opts.activation_map.cmap='custom_heat'
+self.controller.ds_orig.opts.activation_map.reverse=True
+self.controller.ds_orig.opts.connmat_map.cmap='file'
+self.controller.ds_orig.opts.connmat_map.fname='cmaps/sample_heat.lut'
+self.controller.ds_orig.opts.connmat_map.reverse=True
+
+load_parc('laus125', 'orders/laus125_cmp.txt', dataset=self.controller.ds_orig)
+load_adj('data/sample_gqi.npy', self.controller.ds_orig)
+```
+
