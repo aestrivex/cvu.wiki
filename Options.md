@@ -50,9 +50,11 @@ Turns on or off the left hemisphere and right hemisphere nodes in the 3D brain v
 ######Left / Right surfaces
 Turns on or off the left hemisphere and right surfaces in the 3D brain view.
 
-######Disable circle rendering
-Disables rendering of the circle plot at all. At high resolution parcellations, rendering the circle plot
-can be very slow. Even so, this option only provides a modest improvement in performance. See ([[max edges|Usage details (advanced)#max edges and thresholds]])
+######Circle symmetry
+Choose the symmetry type displayed on the circle plot. If set to bilateral, the circle will be bilaterally symmetrical, starting at 12 and ending at 6 on both the left and right hemispheres. If set to radial, the circle will be radially symmetrical, so that the left hemisphere displayed on the left half of the circle proceeds forward from 12 to 9 to 6, whereas the right hemisphere proceeds forwards from 6 to 3 to 12.
+
+######Circle rendering
+At high resolution parcellations, rendering the circle plot can be very slow. When set to disabled, an improvement in performance ensues by simply not rendering the circle plot or creating its underlying data structures. When set to asynchronous, the rendering steps are done in a separate thread so that the user can manipulate other parts of the GUI. Unfortunately at the moment selecting the asynchronous option sometimes causes the program to crash with graphics library errors, because certain operations incorrectly think they need access to windows that are not on the screen to do this rendering. See also ([[max edges|Usage details (advanced)#max edges and thresholds]])
 
 ### Colors
 ![](http://www.techhouse.org/~nietzsche/cvu/cvu_opts_3.png)
