@@ -108,4 +108,4 @@ If you've done the tutorial on fsaverage5, the result looks like this (The resol
 
 ![](http://techhouse.org/~nietzsche/cvu/cvu_tut_cr_6.png)
 
-cvu might not be the best tool for this job.  But it is the tool I was most familiar with, and I decided to do it in cvu so that I could create a tutorial that exposes some of cvu's internals.
+cvu is not be the best tool for this job. In retrospect, it could be done pretty easily using pysurfer alone. But at the time I first did this analysis, cvu was the tool I was most familiar with, and I decided to do it in cvu so that I could create a tutorial that exposes some of cvu's internals.
