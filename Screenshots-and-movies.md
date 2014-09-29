@@ -25,5 +25,5 @@ When "Automatically Rotate" is checked, this parameter determines the number of 
 ######Animation speed
 Adjust how quickly the animation moves from one state to another. This is independent of the framerate of the movie. That is, mayavi renders the scene and uses builtin animations to determine the rate at which the animation moves. ffmpeg captures this screen output and encodes a movie from this output at a certain framerate, but the sample rate of the movie has nothing to do with the sample rate of how often the animation is rendered.
 
-#####debug ffmpeg
+#####Debug ffmpeg
 ffmpeg has the annoying behavior of printing no text whatsoever to stdout and instead prints everything verbosely to stderr (a design choice I do not understand at all). This causes a lot of text to be printed in routine transcoding usage even when there is no error. When running cvu from a console this behavior is quite annoying since a whole lot of text is printed whenever making a movie, which precludes being able to read other error messages in the console. By default cvu suppresses this output and prints nothing. When this box is checked, cvu will print out ffmpeg's stderr stream to the console instead. 
