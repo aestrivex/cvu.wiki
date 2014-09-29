@@ -1,4 +1,4 @@
-This page will describe the options listed in the various menus -- mostly the options menu -- and describe their effect. Note that all of the options refer to a single dataset. In the provided images, the sample dataset is selected (see [[Datasets and view manager|Usage details (advanced)#Datasets and view manager]])
+This page will describe the options listed in the various menus -- mostly the options menu -- and describe their effect. Note that all of the options refer to a single dataset. In the provided images, the sample dataset is selected (see [[Datasets and view manager|Concepts#Datasets and view manager]])
 
 ### Connection settings
 ![](http://www.techhouse.org/~nietzsche/cvu/cvu_opts_1.png)
