@@ -1,18 +1,21 @@
 One limitation of CVU is that it inherently assumes a surface-based parcellation. In fMRI data, however, often volume-based atlases are used. Generally, doing analysis in volume is undesirable and surface-based analyses are generally superior. However, CVU is adaptable to this type of data, with some work.
 
 
-The [[UCLA multimodal connectivity database (UMCD)|http://umcd.humanconnectomeproject.org/]] is a very cool thing. It is a database where the processed adjacency matrices for a variety of multi-modal connectomics studies are available for anyone to download. The database can produce embedded network visualizations using mayavi, although cvu's visualizations have more features. All of the data available on the UMCD does, however, use volumetric parcellations.
+The [[UCLA multimodal connectivity database (UMCD)|http://umcd.humanconnectomeproject.org/]] is a very cool thing. It is a database where the processed adjacency matrices for a variety of multi-modal connectomics studies are available for anyone to download. The database can produce embedded network visualizations using mayavi, although cvu's visualizations have more features.
 
-Like cvu, UMCD represents its connectomes using an NxN connectivity matrix. However instead of providing an annotation or label files to denote the parcels used, UMCD's datasets come with a text file describing the ROI names in order (basically an ordering file as in cvu, except not necessarily compliant with [[cvu's rules about handling hemispheres|Concepts#ordering files]]), and an Nx3 matrix describing the ROI centers in XYZ coordinates, in the same order, which is unlike anything in cvu. In cvu, ROI locations are determined by the average of surface coordinates over the surface parcellation.
+Like cvu, UMCD represents its connectomes using an NxN connectivity matrix. However instead of providing surface-based parcellations, UMCD's datasets were created using a volume-based parcellation. The nature of this parcellation is stored in the database as a text file describing the ROI names in order (basically an ordering file as in cvu, except not necessarily compliant with [[cvu's rules about handling hemispheres|Concepts#ordering files]]), and another text file containing Nx3 matrix describing the ROI centers in XYZ coordinates.
 
-The simplest possible solution is to allow the user to specify ROI coordinates as literally anything. However, this solution is problematic because they may not correspond to the same coordinate space as the surface and so the resulting visualization may be grossly disproportionate or misaligned. Instead, the recommended workflow is to create a "degenerate" annotation which creates a parcellation with each volume-based ROI in its corresponding surface coordinates. The resulting annotation is mostly blank, but assigns individual vertices to regions at the best fit locations.
+CVU was originally designed to show surface parcellations, which makes the visualization of connectivity inside a glass brain easier. While it might be possible to allow parcellations from volume files directly in such a visualization, in order to correctly portray node locations the volumes must be registered to the same anatomical coordinate space as the surface. There is no way for CVU to ensure that this is true without requiring the user to provide a registration matrix between the anatomical space and the surface space.
+
+The recommended workflow is instead to create a "degenerate" annotation which creates a parcellation with each volume-based ROI in its corresponding surface coordinates. The resulting annotation is mostly blank, but assigns individual vertices to regions at the best fit locations.
 
 In more detail, the steps required are as follows:
 
-* 1. If the ROI centroids are in some arbitrary coordinate space the user needs to transform them into the anatomical space.
-* 2. For each node, create a label file with exactly one vertex corresponding to a point at the minimum distance on the label from the ROI centroid.
-* 3. Create an annotation based on these labels.
-* 4. Create an ordering file based on these parcellations. This is the most tricky step as cvu has a number of rules about parsing ordering files.
+* 1. The ROI centroids must be extracted from the volumetric parcellation. (This step is not described further in this tutorial)
+* 2. If the volume-based parcellation is not in the anatomical coordinate space in the they must be registered to the anatomical space. (This step is not described further in this tutorial, but see [ [1] ](http://surfer.nmr.mgh.harvard.edu/fswiki/CoordinateSystems) [ [2] ](http://www.grahamwideman.com/gw/brain/fs/coords/fscoords.htm))
+* 3. For each node, create a label file with exactly one vertex corresponding to a point at the minimum distance on the label from the ROI centroid.
+* 4. Create an annotation based on these labels.
+* 5. Create an ordering file based on these parcellations. This is the most tricky step as cvu has a number of rules about parsing ordering files.
 
 
 A short python script is provided below to do steps 2-4. (This script depends on MNE python).
