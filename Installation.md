@@ -14,7 +14,7 @@ cvu has the following dependencies:
 * mne-python
 * nibabel (for locating subcortical structures)
 
-Other than bctpy and mne-python, these packages should largely be available from most scientific python distributions including canopy/epd, anaconda, and python(x,y), though note that python(x,y) is only available for windows. Note that the free version of canopy does not include mayavi, and you may have to use canopy's package manager to login and manually install it (or alternately, build mayavi yourself).
+Other than bctpy and mne-python, these packages should largely be available from most scientific python distributions including canopy/epd, anaconda, and python(x,y), though note that python(x,y) is only available for windows. Note that the free version of canopy does not include mayavi, and you may have to use canopy's package manager to login and manually install it (or alternately, build mayavi yourself). However the academic version of canopy, available for free to academics with a .edu email address, does include mayavi.
 
 If you have not selected a python scientific python distribution and want to pick one for use with cvu, my recommendation is to use Canopy. The reason I recommend Canopy is because anaconda does not currently ship with wxpython. Recently I have gotten cvu to work with the Qt backend, however the wx backend is still a bit more refined.
 
