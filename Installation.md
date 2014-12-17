@@ -18,6 +18,8 @@ Other than bctpy and mne-python, these packages should largely be available from
 
 If you have not selected a python scientific python distribution and want to pick one for use with cvu, my recommendation is to use Canopy. The reason I recommend Canopy is because anaconda does not currently ship with wxpython. Recently I have gotten cvu to work with the Qt backend, however the wx backend is still a bit more refined.
 
+If you need to use the Qt backend, you may need to set the environment variable `ETS_TOOLKIT='qt4'`
+
 bctpy, nibabel and mne-python are more specialized tools that do not come with typical scientific python distributions and you may have to install them yourself. mne and bctpy can be easily installed by using easy-install or pip (`pip install mne`; `pip install bctpy`; 'pip install nibabel').
 
 nibabel is only needed for the definition of ROIs from subcortical structures. If your data does not use subcortical ROIs, you do not need nibabel.
