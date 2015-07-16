@@ -16,9 +16,9 @@ cvu has the following dependencies:
 
 Other than bctpy and mne-python, these packages should largely be available from most scientific python distributions including canopy/epd, anaconda, and python(x,y), though note that python(x,y) is only available for windows. Note that the free version of canopy does not include mayavi, and you may have to use canopy's package manager to login and manually install it (or alternately, build mayavi yourself). However the academic version of canopy, available for free to academics with a .edu email address, does include mayavi.
 
-If you have not selected a python scientific python distribution and want to pick one for use with cvu, my recommendation is to use Canopy. The reason I recommend Canopy is because anaconda does not currently ship with wxpython. Recently I have gotten cvu to work with the Qt backend, however the wx backend is still a bit more refined.
+Previously, I recommended the scientific python distribution canopy. The reason I recommended canopy is because anaconda does not ship with wxpython and I originally wrote for the wx python. However I have done more work getting cvu to work with the Qt backend and fixing some of the minor issues, such as with file dialog window which is clunky. So now I recommend to use either one.
 
-If you need to use the Qt backend, you may need to set the environment variable `ETS_TOOLKIT='qt4'`
+If you want to use the Qt backend on canopy, you may need to set the environment variable `ETS_TOOLKIT='qt4'`. On anaconda, it is necessary to install some packages using conda, including mayavi and pyqt4/pyside.
 
 bctpy, nibabel and mne-python are more specialized tools that do not come with typical scientific python distributions and you may have to install them yourself. mne and bctpy can be easily installed by using easy-install or pip (`pip install mne`; `pip install bctpy`; 'pip install nibabel').
 
